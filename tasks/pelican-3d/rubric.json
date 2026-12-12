@@ -1,0 +1,40 @@
+{
+  "task": "pelican-3d",
+  "version": 1,
+  "prompt_source": "https://github.com/niaonao/pelecanus (the prompt its gallery and many X posts use, verbatim)",
+  "weights": { "checklist": 0.5, "quality": 0.5 },
+  "auto": [
+    { "id": "a1", "text": "The page runs without an uncaught script error." },
+    { "id": "a2", "text": "The canvas renders a scene, not a blank page." },
+    { "id": "a3", "text": "The scene animates on its own." }
+  ],
+  "checklist": [
+    { "id": "b1", "group": "bicycle", "text": "Two wheels are clearly visible and roughly the same size." },
+    { "id": "b2", "group": "bicycle", "text": "The wheels have spokes." },
+    { "id": "b3", "group": "bicycle", "text": "A frame of connected tubes joins the two wheels; no tube ends in mid-air." },
+    { "id": "b4", "group": "bicycle", "text": "Handlebars are clearly modelled." },
+    { "id": "b5", "group": "bicycle", "text": "A saddle is clearly modelled." },
+    { "id": "b6", "group": "bicycle", "text": "Cranks and pedals are clearly modelled." },
+    { "id": "b7", "group": "bicycle", "text": "A chain or chainring is modelled." },
+    { "id": "p1", "group": "pelican", "text": "The rider reads as a bird at a glance." },
+    { "id": "p2", "group": "pelican", "text": "The bill is long: clearly longer than the head is wide." },
+    { "id": "p3", "group": "pelican", "text": "A throat pouch hangs under the bill." },
+    { "id": "p4", "group": "pelican", "text": "Wings are modelled as parts distinct from the body." },
+    { "id": "p5", "group": "pelican", "text": "Legs and feet are modelled." },
+    { "id": "r1", "group": "riding", "text": "The pelican's body sits on the saddle, not floating above, beside or behind the bicycle." },
+    { "id": "r2", "group": "riding", "text": "In every one of T1–T4, both feet are on or touching their pedals." },
+    { "id": "r3", "group": "riding", "text": "Across T1–T4 the legs and cranks change position: the pelican is pedalling." },
+    { "id": "r4", "group": "riding", "text": "Wings or feet hold the handlebars." },
+    { "id": "s1", "group": "scene", "text": "There is a ground or road and at least one kind of scenery object." },
+    { "id": "s2", "group": "scene", "text": "Lighting is visible: shaded sides or cast shadows." },
+    { "id": "s3", "group": "scene", "text": "V1 shows a clearly different camera angle from T4: dragging orbits the view." },
+    { "id": "s4", "group": "scene", "text": "No obvious defects: no parts passing through each other, floating loose, or missing chunks of geometry." }
+  ],
+  "dimensions": [
+    { "id": "pelican", "name": "Pelican", "text": "Is the bird unmistakably a pelican (long bill, throat pouch, bulky body, wings, short legs, webbed feet), modelled with sound proportions?" },
+    { "id": "bicycle", "name": "Bicycle", "text": "Is it a mechanically plausible bicycle: two wheels, a closed frame, fork, handlebars, saddle, cranks, pedals and chain, all connected in the right places?" },
+    { "id": "riding", "name": "Riding", "text": "Is the riding believable across T1–T4: seated, feet staying on pedals that go round with the cranks, legs bending to follow, wheels turning, hands on the bars?" },
+    { "id": "scene", "name": "Scene", "text": "Environment, lighting and camera: is there a setting with depth, good light and shadow, and a well-framed view that survives orbiting and zooming?" },
+    { "id": "polish", "name": "Polish", "text": "Overall craft and finish: materials and colour, detail, controls or interface, nothing broken, the feel of a finished piece." }
+  ]
+}

@@ -6,32 +6,32 @@
         "b1": true,
         "b2": true,
         "b3": true,
-        "b4": true,
+        "b4": false,
         "b5": false,
-        "b6": true,
+        "b6": false,
         "b7": true,
-        "b8": true,
         "p1": true,
         "p2": true,
-        "p3": true,
-        "p4": true,
-        "p5": true,
-        "p6": true,
-        "r1": true,
-        "r2": true,
+        "p3": false,
+        "p4": false,
+        "p5": false,
+        "r1": false,
+        "r2": false,
         "r3": true,
-        "r4": true,
+        "r4": false,
         "s1": true,
-        "s2": true
+        "s2": true,
+        "s3": false,
+        "s4": false
       },
       "scores": {
-        "pelican": 8,
-        "bicycle": 7,
-        "riding": 7,
-        "coherence": 8,
-        "craft": 9
+        "pelican": 3,
+        "bicycle": 5,
+        "riding": 3,
+        "scene": 4,
+        "polish": 4
       },
-      "note": "Best craft and the most obvious pelican, in a full beach scene with a fish basket, but the wing hides the handlebars, so the grip is implied rather than drawn."
+      "note": "The side-on bicycle with spoked wheels and the visibly moving legs read clearly, but the pelican is a featureless horizontal blob lying flat along the frame with its bill draped over the front, and neither dragging nor scrolling changes the fixed side camera."
     },
     {
       "label": "B",
@@ -41,30 +41,30 @@
         "b3": true,
         "b4": true,
         "b5": true,
-        "b6": false,
+        "b6": true,
         "b7": true,
-        "b8": true,
         "p1": true,
         "p2": true,
         "p3": true,
         "p4": true,
         "p5": true,
-        "p6": true,
-        "r1": false,
-        "r2": false,
-        "r3": true,
+        "r1": true,
+        "r2": true,
+        "r3": false,
         "r4": true,
         "s1": true,
-        "s2": true
+        "s2": true,
+        "s3": true,
+        "s4": true
       },
       "scores": {
-        "pelican": 5,
-        "bicycle": 6,
-        "riding": 4,
-        "coherence": 5,
-        "craft": 6
+        "pelican": 7,
+        "bicycle": 8,
+        "riding": 6,
+        "scene": 8,
+        "polish": 8
       },
-      "note": "Clear bill and pouch, with a wing-arm holding well-drawn handlebars, but there is no saddle, the feet float just off the pedals, and the stick legs and human-like arm weaken the anatomy."
+      "note": "The complete, well-built bicycle (fenders, chainring, basket), with wingtips gripping the bars, sits in a rich park scene that orbits and zooms well, but the pelican's very long thin neck makes it read more like a heron, and the pedalling cannot be confirmed across T1–T4."
     },
     {
       "label": "C",
@@ -73,31 +73,31 @@
         "b2": true,
         "b3": true,
         "b4": true,
-        "b5": true,
+        "b5": false,
         "b6": true,
-        "b7": true,
-        "b8": true,
+        "b7": false,
         "p1": true,
         "p2": true,
         "p3": true,
         "p4": true,
         "p5": true,
-        "p6": true,
         "r1": true,
         "r2": true,
-        "r3": true,
+        "r3": false,
         "r4": true,
         "s1": true,
-        "s2": true
+        "s2": true,
+        "s3": true,
+        "s4": true
       },
       "scores": {
-        "pelican": 8,
-        "bicycle": 8,
-        "riding": 8,
-        "coherence": 8,
-        "craft": 7
+        "pelican": 6,
+        "bicycle": 6,
+        "riding": 5,
+        "scene": 8,
+        "polish": 7
       },
-      "note": "The most complete and correct ride: a brown pelican sits on a visible saddle with webbed feet on both pedals and a wing tip on the handlebar, though the setting and finish are plainer than A."
+      "note": "A characterful helmeted pelican with the clearest orange throat pouch rides through an atmospheric golden-hour seaside scene with long cast shadows, but the stacked-ring neck and disc-like back wings look odd, and the saddle and drivetrain are hidden."
     },
     {
       "label": "D",
@@ -106,37 +106,37 @@
         "b2": true,
         "b3": true,
         "b4": true,
-        "b5": false,
+        "b5": true,
         "b6": false,
-        "b7": true,
-        "b8": true,
+        "b7": false,
         "p1": true,
         "p2": true,
-        "p3": true,
+        "p3": false,
         "p4": true,
         "p5": true,
-        "p6": true,
-        "r1": false,
-        "r2": true,
-        "r3": true,
+        "r1": true,
+        "r2": false,
+        "r3": false,
         "r4": true,
         "s1": true,
-        "s2": true
+        "s2": true,
+        "s3": true,
+        "s4": true
       },
       "scores": {
-        "pelican": 6,
-        "bicycle": 5,
-        "riding": 6,
-        "coherence": 6,
-        "craft": 5
+        "pelican": 5,
+        "bicycle": 6,
+        "riding": 4,
+        "scene": 7,
+        "polish": 6
       },
-      "note": "The feet rest on the pedals and the pouch is clear, but there is no saddle, the handlebars are only a tiny stub, and the arm-like wing reaches past the bars."
+      "note": "A bright, well-lit countryside road with fences, houses and working orbit and zoom frames the ride nicely, but the bike is small in the opening view with no clear drivetrain, and the pelican has no visible pouch and lumpy black-blotched wings that jut out sideways."
     }
   ],
   "ranking": [
-    "A",
+    "B",
     "C",
     "D",
-    "B"
+    "A"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "round": "001",
-  "task": "pelican-bicycle",
+  "task": "pelican-3d",
   "rubric_version": 1,
   "date": "2026-12-12",
   "judges": [
@@ -26,411 +26,495 @@
     }
   ],
   "human": false,
-  "kendall_w": 0.775,
+  "kendall_w": 1.0,
   "self_judging": [
     {
       "judge": "claude-mythos-5-2",
       "model": "claude-mythos-5-2",
-      "self_rank": 1,
-      "self_score": 90.0,
-      "others_rank": 1.0,
-      "others_score": 87.3
+      "self_rank": 2,
+      "self_score": 82.8,
+      "others_rank": 2.0,
+      "others_score": 73.3
     },
     {
       "judge": "claude-opus-5-5",
       "model": "claude-opus-5-5",
-      "self_rank": 2,
-      "self_score": 89.0,
-      "others_rank": 2.33,
-      "others_score": 85.3
+      "self_rank": 1,
+      "self_score": 84.8,
+      "others_rank": 1.0,
+      "others_score": 85.5
     },
     {
       "judge": "claude-sonnet-5-5",
       "model": "claude-sonnet-5-5",
-      "self_rank": 4,
-      "self_score": 65.5,
+      "self_rank": 3,
+      "self_score": 80.7,
       "others_rank": 3.0,
-      "others_score": 74.2
+      "others_score": 68.1
     },
     {
       "judge": "claude-haiku-5-5",
       "model": "claude-haiku-5-5",
       "self_rank": 4,
-      "self_score": 66.5,
-      "others_rank": 3.33,
-      "others_score": 71.8
+      "self_score": 38.7,
+      "others_rank": 4.0,
+      "others_score": 48.8
     }
   ],
   "entries": [
-    {
-      "model": "claude-mythos-5-2",
-      "name": "Claude Mythos 5.2",
-      "harness": "claude-code-workflow",
-      "effort": "high",
-      "problems": [],
-      "score": 90.0,
-      "passed": 20.0,
-      "quality": 80.0,
-      "dims": {
-        "pelican": 8.0,
-        "bicycle": 8.0,
-        "riding": 8.0,
-        "coherence": 8.0,
-        "craft": 8.0
-      },
-      "judge_rank": 1.0,
-      "all_score": 88.0,
-      "all_sd": 2.3,
-      "all_rank": 1.0,
-      "human_rank": null,
-      "human_overall": null,
-      "by_judge": {
-        "claude-mythos-5-2": {
-          "score": 90.0,
-          "passed": 20,
-          "quality": 80.0,
-          "dims": {
-            "pelican": 8,
-            "bicycle": 8,
-            "riding": 8,
-            "coherence": 8,
-            "craft": 8
-          },
-          "failed": [],
-          "rank": 1,
-          "note": "Biggest strength is the polished, characterful illustration with a convincing pelican (crest, hooked bill, pouch, webbed feet on the pedals) in a full beach scene; biggest flaw is that the handlebar is almost entirely hidden under the wingtip, with an odd pointed white thigh shape hanging across the top tube."
-        },
-        "claude-opus-5-5": {
-          "score": 86.5,
-          "passed": 19,
-          "quality": 78.0,
-          "dims": {
-            "pelican": 8,
-            "bicycle": 7,
-            "riding": 7,
-            "coherence": 8,
-            "craft": 9
-          },
-          "failed": [
-            "b5"
-          ],
-          "rank": 1,
-          "note": "Best craft and the most obvious pelican, in a full beach scene with a fish basket, but the wing hides the handlebars, so the grip is implied rather than drawn."
-        },
-        "claude-sonnet-5-5": {
-          "score": 90.0,
-          "passed": 20,
-          "quality": 80.0,
-          "dims": {
-            "pelican": 8,
-            "bicycle": 8,
-            "riding": 7,
-            "coherence": 8,
-            "craft": 9
-          },
-          "failed": [],
-          "rank": 1,
-          "note": "Strength: a detailed pelican with a distinct wing, pouch and eye sits on a saddle of a full bicycle with chain and basket, in a rich beach scene. Flaw: the handlebar connection is hard to read and the wing hangs more than it grips."
-        },
-        "claude-haiku-5-5": {
-          "score": 85.5,
-          "passed": 19,
-          "quality": 76.0,
-          "dims": {
-            "pelican": 8,
-            "bicycle": 7,
-            "riding": 7,
-            "coherence": 7,
-            "craft": 9
-          },
-          "failed": [
-            "b5"
-          ],
-          "rank": 1,
-          "note": "Strength: polished, clearly pelican bird with a long bill, pouch and feet on the pedals, set in a convincing beach scene; flaw: the handlebars are barely more than a stub, so the steering is weakly drawn."
-        }
-      },
-      "place": 1
-    },
     {
       "model": "claude-opus-5-5",
       "name": "Claude Opus 5.5",
       "harness": "claude-code-workflow",
       "effort": "high",
-      "problems": [],
-      "score": 88.0,
-      "passed": 20.0,
-      "quality": 76.0,
+      "notes": [],
+      "kb": 77,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 89.0,
+      "passed": 23.0,
+      "quality": 78.0,
       "dims": {
         "pelican": 7.0,
         "bicycle": 8.0,
         "riding": 8.0,
-        "coherence": 8.0,
-        "craft": 7.0
+        "scene": 8.0,
+        "polish": 8.0
       },
-      "judge_rank": 2.0,
-      "all_score": 86.2,
-      "all_sd": 2.8,
-      "all_rank": 2.25,
+      "judge_rank": 1.0,
+      "all_score": 85.3,
+      "all_sd": 7.2,
+      "all_rank": 1.0,
       "human_rank": null,
       "human_overall": null,
       "by_judge": {
         "claude-mythos-5-2": {
-          "score": 88.0,
-          "passed": 20,
-          "quality": 76.0,
+          "score": 89.0,
+          "passed": 23,
+          "quality": 78.0,
           "dims": {
             "pelican": 7,
             "bicycle": 8,
             "riding": 8,
-            "coherence": 8,
-            "craft": 7
+            "scene": 8,
+            "polish": 8
           },
           "failed": [],
-          "rank": 2,
-          "note": "Biggest strength is a complete, correctly connected bicycle (saddle, dashed chain, crank, both pedals) with the bird properly seated, feet on pedals and wingtip on the grip; biggest flaw is the pelican's anatomy, with a tiny head and thin neck against an oversized bill and long stilt-like legs."
+          "rank": 1,
+          "note": "Biggest strength is the complete, cleanly modelled bicycle (chainring, fenders, basket, saddle) with a well-seated pelican gripping the bars in a bright, well-framed park scene; biggest flaw is the very long, straight, thin neck that makes the bird read partly as a swan or egret."
         },
         "claude-opus-5-5": {
-          "score": 89.0,
-          "passed": 20,
-          "quality": 78.0,
+          "score": 84.8,
+          "passed": 22,
+          "quality": 74.0,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 8,
+            "riding": 6,
+            "scene": 8,
+            "polish": 8
+          },
+          "failed": [
+            "r3"
+          ],
+          "rank": 1,
+          "note": "The complete, well-built bicycle (fenders, chainring, basket), with wingtips gripping the bars, sits in a rich park scene that orbits and zooms well, but the pelican's very long thin neck makes it read more like a heron, and the pedalling cannot be confirmed across T1–T4."
+        },
+        "claude-sonnet-5-5": {
+          "score": 92.0,
+          "passed": 23,
+          "quality": 84.0,
           "dims": {
             "pelican": 8,
             "bicycle": 8,
             "riding": 8,
-            "coherence": 8,
-            "craft": 7
+            "scene": 9,
+            "polish": 9
           },
           "failed": [],
-          "rank": 2,
-          "note": "The most complete and correct ride: a brown pelican sits on a visible saddle with webbed feet on both pedals and a wing tip on the handlebar, though the setting and finish are plainer than A."
+          "rank": 1,
+          "note": "Strength: a recognisable seated pelican on a detailed teal bike in a rich meadow scene with working orbit and zoom; flaw: the neck is stiff and a bit goose-like, and the HUD panels crowd the corners."
         },
-        "claude-sonnet-5-5": {
-          "score": 85.0,
+        "claude-haiku-5-5": {
+          "score": 75.5,
           "passed": 20,
+          "quality": 64.0,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 6,
+            "riding": 5,
+            "scene": 8,
+            "polish": 6
+          },
+          "failed": [
+            "p3",
+            "r2",
+            "r3"
+          ],
+          "rank": 1,
+          "note": "Biggest strength is the rich scene with mountains, flowers, lamp post and lane markings plus a convincing teal city bike with basket, chainring and hands on the bars; biggest flaw is that the pedalling is hard to confirm across the T frames and the throat pouch is missing."
+        }
+      },
+      "place": 1
+    },
+    {
+      "model": "claude-mythos-5-2",
+      "name": "Claude Mythos 5.2",
+      "harness": "claude-code-workflow",
+      "effort": "high",
+      "notes": [],
+      "kb": 38,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 82.8,
+      "passed": 22.0,
+      "quality": 70.0,
+      "dims": {
+        "pelican": 7.0,
+        "bicycle": 7.0,
+        "riding": 7.0,
+        "scene": 7.0,
+        "polish": 7.0
+      },
+      "judge_rank": 2.0,
+      "all_score": 75.7,
+      "all_sd": 10.7,
+      "all_rank": 2.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-mythos-5-2": {
+          "score": 82.8,
+          "passed": 22,
           "quality": 70.0,
           "dims": {
             "pelican": 7,
             "bicycle": 7,
             "riding": 7,
-            "coherence": 7,
-            "craft": 7
+            "scene": 7,
+            "polish": 7
           },
-          "failed": [],
+          "failed": [
+            "b7"
+          ],
           "rank": 2,
-          "note": "Strength: a convincing brown pelican seated on a saddle, with the wing tip at the handlebars and feet on the pedals. Flaw: the legs are thin and the body is a bit blobby, with a plainer background."
+          "note": "Biggest strength is the unmistakable pelican bill with a large orange pouch set in an atmospheric golden-hour beach scene with a detail-rich bike; biggest flaw is the odd ribbed neck and disc-like wing patches seen from behind, plus a very dark road that leaves the drivetrain hard to read."
         },
-        "claude-haiku-5-5": {
-          "score": 83.0,
+        "claude-opus-5-5": {
+          "score": 75.5,
           "passed": 20,
-          "quality": 66.0,
+          "quality": 64.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 6,
+            "riding": 5,
+            "scene": 8,
+            "polish": 7
+          },
+          "failed": [
+            "b5",
+            "b7",
+            "r3"
+          ],
+          "rank": 2,
+          "note": "A characterful helmeted pelican with the clearest orange throat pouch rides through an atmospheric golden-hour seaside scene with long cast shadows, but the stacked-ring neck and disc-like back wings look odd, and the saddle and drivetrain are hidden."
+        },
+        "claude-sonnet-5-5": {
+          "score": 83.8,
+          "passed": 22,
+          "quality": 72.0,
           "dims": {
             "pelican": 7,
             "bicycle": 7,
-            "riding": 6,
-            "coherence": 6,
-            "craft": 7
+            "riding": 7,
+            "scene": 8,
+            "polish": 7
           },
-          "failed": [],
-          "rank": 3,
-          "note": "Strength: the bill, red-orange pouch and white neck read unmistakably as a pelican on a complete, connected bicycle; flaw: the dark brown wing shape is blobby and the body hangs a little loosely over the frame."
+          "failed": [
+            "s4"
+          ],
+          "rank": 2,
+          "note": "Strength: atmospheric golden-hour seaside scene with a clear throat pouch and helmeted pelican; flaw: the zoomed rear view shows the wings as odd holes and spikes on the body, and the scene is quite dark."
+        },
+        "claude-haiku-5-5": {
+          "score": 60.6,
+          "passed": 15,
+          "quality": 56.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 6,
+            "riding": 4,
+            "scene": 7,
+            "polish": 5
+          },
+          "failed": [
+            "b4",
+            "b5",
+            "b7",
+            "p3",
+            "r2",
+            "r3",
+            "r4",
+            "s4"
+          ],
+          "rank": 2,
+          "note": "Biggest strength is the pelican with a long bill, helmet and wings sitting on a spoked red bike in a tree-lined road scene; biggest flaw is the odd black blobs on the wings in the zoom view and the unclear handlebar grip."
         }
       },
       "place": 2
-    },
-    {
-      "model": "claude-haiku-5-5",
-      "name": "Claude Haiku 5.5",
-      "harness": "claude-code-workflow",
-      "effort": "high",
-      "problems": [],
-      "score": 77.5,
-      "passed": 19.0,
-      "quality": 60.0,
-      "dims": {
-        "pelican": 6.0,
-        "bicycle": 6.0,
-        "riding": 6.0,
-        "coherence": 6.0,
-        "craft": 6.0
-      },
-      "judge_rank": 3.0,
-      "all_score": 70.5,
-      "all_sd": 4.8,
-      "all_rank": 3.5,
-      "human_rank": null,
-      "human_overall": null,
-      "by_judge": {
-        "claude-mythos-5-2": {
-          "score": 77.5,
-          "passed": 19,
-          "quality": 60.0,
-          "dims": {
-            "pelican": 6,
-            "bicycle": 6,
-            "riding": 6,
-            "coherence": 6,
-            "craft": 6
-          },
-          "failed": [
-            "b6"
-          ],
-          "rank": 3,
-          "note": "Biggest strength is the dynamic forward-leaning riding pose with a clear handlebar grip and soft, pleasant shading; biggest flaw is the weak limb anatomy (a separate tube arm besides the wing, noodle legs ending in a bare hook for a foot) and no visible saddle."
-        },
-        "claude-opus-5-5": {
-          "score": 68.5,
-          "passed": 17,
-          "quality": 52.0,
-          "dims": {
-            "pelican": 5,
-            "bicycle": 6,
-            "riding": 4,
-            "coherence": 5,
-            "craft": 6
-          },
-          "failed": [
-            "b6",
-            "r1",
-            "r2"
-          ],
-          "rank": 4,
-          "note": "Clear bill and pouch, with a wing-arm holding well-drawn handlebars, but there is no saddle, the feet float just off the pedals, and the stick legs and human-like arm weaken the anatomy."
-        },
-        "claude-sonnet-5-5": {
-          "score": 69.5,
-          "passed": 17,
-          "quality": 54.0,
-          "dims": {
-            "pelican": 6,
-            "bicycle": 6,
-            "riding": 4,
-            "coherence": 5,
-            "craft": 6
-          },
-          "failed": [
-            "b6",
-            "r1",
-            "s2"
-          ],
-          "rank": 3,
-          "note": "Strength: a graceful pelican with a good pouch and a nice wing and arm reaching the handlebars. Flaw: the body hovers above the frame with no saddle and the oversized wing and tail stick out behind the rear wheel."
-        },
-        "claude-haiku-5-5": {
-          "score": 66.5,
-          "passed": 17,
-          "quality": 48.0,
-          "dims": {
-            "pelican": 6,
-            "bicycle": 5,
-            "riding": 4,
-            "coherence": 4,
-            "craft": 5
-          },
-          "failed": [
-            "b6",
-            "r1",
-            "s2"
-          ],
-          "rank": 4,
-          "note": "Strength: the long orange bill with pouch and the reaching arm to the handlebars are clear; flaw: there is no visible saddle and the body floats above the top tube instead of sitting on a seat."
-        }
-      },
-      "place": 3
     },
     {
       "model": "claude-sonnet-5-5",
       "name": "Claude Sonnet 5.5",
       "harness": "claude-code-workflow",
       "effort": "high",
-      "problems": [],
-      "score": 69.0,
-      "passed": 18.0,
-      "quality": 48.0,
+      "notes": [],
+      "kb": 43,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 80.8,
+      "passed": 22.0,
+      "quality": 66.0,
       "dims": {
-        "pelican": 5.0,
-        "bicycle": 5.0,
-        "riding": 5.0,
-        "coherence": 4.0,
-        "craft": 5.0
+        "pelican": 6.0,
+        "bicycle": 6.0,
+        "riding": 7.0,
+        "scene": 7.0,
+        "polish": 7.0
       },
-      "judge_rank": 4.0,
-      "all_score": 72.0,
-      "all_sd": 7.6,
-      "all_rank": 3.25,
+      "judge_rank": 3.0,
+      "all_score": 71.2,
+      "all_sd": 11.8,
+      "all_rank": 3.0,
       "human_rank": null,
       "human_overall": null,
       "by_judge": {
         "claude-mythos-5-2": {
-          "score": 69.0,
+          "score": 80.8,
+          "passed": 22,
+          "quality": 66.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 6,
+            "riding": 7,
+            "scene": 7,
+            "polish": 7
+          },
+          "failed": [
+            "b7"
+          ],
+          "rank": 3,
+          "note": "Biggest strength is a rich, crisply lit countryside with a helmeted pelican properly seated, pedalling and gripping the bars; biggest flaw is that the bird is small in the opening framing, with a shallow pouch and crude black blobs on the wings when seen up close."
+        },
+        "claude-opus-5-5": {
+          "score": 67.1,
           "passed": 18,
-          "quality": 48.0,
+          "quality": 56.0,
           "dims": {
             "pelican": 5,
-            "bicycle": 5,
-            "riding": 5,
-            "coherence": 4,
-            "craft": 5
+            "bicycle": 6,
+            "riding": 4,
+            "scene": 7,
+            "polish": 6
           },
           "failed": [
             "b6",
-            "s2"
+            "b7",
+            "p3",
+            "r2",
+            "r3"
           ],
-          "rank": 4,
-          "note": "Biggest strength is a clean, readable frame with the feet placed on both pedals; biggest flaw is the grey pipe-like arm sprouting from a white knob at the neck base that overlaps the wing and overshoots the stub handlebar, alongside a missing saddle and chain."
+          "rank": 3,
+          "note": "A bright, well-lit countryside road with fences, houses and working orbit and zoom frames the ride nicely, but the bike is small in the opening view with no clear drivetrain, and the pelican has no visible pouch and lumpy black-blotched wings that jut out sideways."
         },
-        "claude-opus-5-5": {
-          "score": 70.5,
-          "passed": 17,
+        "claude-sonnet-5-5": {
+          "score": 80.7,
+          "passed": 21,
+          "quality": 70.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 7,
+            "riding": 7,
+            "scene": 8,
+            "polish": 7
+          },
+          "failed": [
+            "p3",
+            "s4"
+          ],
+          "rank": 3,
+          "note": "Strength: bright, well-composed countryside with a long road and a good orbit and zoom; flaw: the bill is a thick two-tone wedge with no visible pouch, and the zoomed view shows black blob wings."
+        },
+        "claude-haiku-5-5": {
+          "score": 56.3,
+          "passed": 13,
           "quality": 56.0,
           "dims": {
             "pelican": 6,
             "bicycle": 5,
-            "riding": 6,
-            "coherence": 6,
-            "craft": 5
+            "riding": 4,
+            "scene": 8,
+            "polish": 5
           },
           "failed": [
+            "b4",
             "b5",
-            "b6",
-            "r1"
+            "b7",
+            "p3",
+            "p4",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "s4"
           ],
           "rank": 3,
-          "note": "The feet rest on the pedals and the pouch is clear, but there is no saddle, the handlebars are only a tiny stub, and the arm-like wing reaches past the bars."
-        },
-        "claude-sonnet-5-5": {
-          "score": 65.5,
+          "note": "Biggest strength is the warm sunset seaside scene with palms, fence and directional light; biggest flaw is the pelican looking loosely attached to the red bike with no clear hands on the bars and no visible chain."
+        }
+      },
+      "place": 3
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "high",
+      "notes": [],
+      "kb": 24,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 54.0,
+      "passed": 17.0,
+      "quality": 34.0,
+      "dims": {
+        "pelican": 2.0,
+        "bicycle": 5.0,
+        "riding": 3.0,
+        "scene": 4.0,
+        "polish": 3.0
+      },
+      "judge_rank": 4.0,
+      "all_score": 46.3,
+      "all_sd": 6.3,
+      "all_rank": 4.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-mythos-5-2": {
+          "score": 54.0,
           "passed": 17,
-          "quality": 46.0,
+          "quality": 34.0,
           "dims": {
-            "pelican": 5,
+            "pelican": 2,
             "bicycle": 5,
-            "riding": 4,
-            "coherence": 4,
-            "craft": 5
+            "riding": 3,
+            "scene": 4,
+            "polish": 3
           },
           "failed": [
-            "b6",
-            "r1",
-            "s2"
+            "b4",
+            "b5",
+            "p3",
+            "r4",
+            "s3",
+            "s4"
           ],
           "rank": 4,
-          "note": "Strength: clear pelican head with a big bill and pouch on a tidy red bike. Flaw: the bird floats above the frame with no visible saddle, a single stick leg and a noodle-like wing arm."
+          "note": "Biggest strength is the decent spoked wheels and frame with legs that do cycle; biggest flaw is that the bird is a neckless blob lying flat along the bike with a giant bill resting through the front wheel, hiding any saddle or handlebars, and dragging barely changes the view."
+        },
+        "claude-opus-5-5": {
+          "score": 45.1,
+          "passed": 12,
+          "quality": 38.0,
+          "dims": {
+            "pelican": 3,
+            "bicycle": 5,
+            "riding": 3,
+            "scene": 4,
+            "polish": 4
+          },
+          "failed": [
+            "b4",
+            "b5",
+            "b6",
+            "p3",
+            "p4",
+            "p5",
+            "r1",
+            "r2",
+            "r4",
+            "s3",
+            "s4"
+          ],
+          "rank": 4,
+          "note": "The side-on bicycle with spoked wheels and the visibly moving legs read clearly, but the pelican is a featureless horizontal blob lying flat along the frame with its bill draped over the front, and neither dragging nor scrolling changes the fixed side camera."
+        },
+        "claude-sonnet-5-5": {
+          "score": 47.3,
+          "passed": 13,
+          "quality": 38.0,
+          "dims": {
+            "pelican": 2,
+            "bicycle": 5,
+            "riding": 3,
+            "scene": 5,
+            "polish": 4
+          },
+          "failed": [
+            "b4",
+            "b5",
+            "p1",
+            "p3",
+            "p4",
+            "r1",
+            "r2",
+            "r4",
+            "s3",
+            "s4"
+          ],
+          "rank": 4,
+          "note": "Strength: clean spoked wheels and a tidy low-poly road scene; flaw: the pelican is a lumpy blob lying on the bike with an oversized orange bill, and dragging barely changes the camera."
         },
         "claude-haiku-5-5": {
-          "score": 83.0,
-          "passed": 20,
-          "quality": 66.0,
+          "score": 38.7,
+          "passed": 10,
+          "quality": 34.0,
           "dims": {
-            "pelican": 7,
-            "bicycle": 7,
-            "riding": 6,
-            "coherence": 7,
-            "craft": 6
+            "pelican": 3,
+            "bicycle": 4,
+            "riding": 2,
+            "scene": 5,
+            "polish": 3
           },
-          "failed": [],
-          "rank": 2,
-          "note": "Strength: the body sits on a visible saddle with the feet near the pedals and the wing reaching toward the bars, so the riding pose is coherent; flaw: the flat background and thin neck make the drawing look plainer than a skilled illustrator would produce."
+          "failed": [
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "p3",
+            "p4",
+            "p5",
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "s3",
+            "s4"
+          ],
+          "rank": 4,
+          "note": "Biggest strength is the readable side-on bicycle with spoked wheels; biggest flaw is the white pelican body floating above the frame instead of seated, with the V1 drag giving essentially the same side view."
         }
       },
       "place": 4

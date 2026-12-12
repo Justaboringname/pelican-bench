@@ -2,15 +2,16 @@
   "model": "claude-sonnet-5-5",
   "name": "Claude Sonnet 5.5",
   "tasks": {
-    "pelican-bicycle": {
+    "pelican-3d": {
       "date": "2026-12-12",
       "harness": "claude-code-workflow",
       "effort": "high",
-      "note": "Claude Code Workflow agent (the harness also relays the session's triggering user request to every agent, identical for all four); model and single Write call verified from the transcript",
-      "bytes": 5263,
-      "sha256": "6372dc9203129cf703ff4bd76d6a788cafab290c0d58693b440b02186019756c",
+      "note": "Claude Code Workflow agent, single pass (the harness also relays the session's latest user message to every agent, identical for all four); model and single Write call verified from the transcript",
+      "bytes": 44250,
+      "lines": 830,
+      "sha256": "682b091f607a4f1963cbb501ecddc8e1cc07d8bb4f62b1eb9811d269383ae45b",
       "reply_had_extra_text": false,
-      "problems": []
+      "notes": []
     }
   }
 }

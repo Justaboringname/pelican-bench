@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="t">
+<title id="t">pelican-bench: one prompt goes to every model; the entries A to D are written blind, captured the same way, judged blind and scored on one rubric.</title>
+<style>
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tx { fill: #ecece8; }
+.mu { fill: #9b9a94; }
+.clay { fill: #d97757; }
+.sage { fill: #9bb07c; }
+.eyebrow { font-size: 22px; letter-spacing: 4px; }
+.title { font-size: 72px; font-weight: 700; letter-spacing: -1.5px; }
+.tag { font-size: 28px; }
+.node { font-size: 24px; font-weight: 600; }
+.sub { font-size: 22px; }
+.cap { font-size: 22px; }
+</style>
+<rect x="0.5" y="0.5" width="1279" height="419" rx="20" fill="#181818" stroke="#2f2f2f" stroke-width="1"/>
+<text class="mono eyebrow mu" x="72" y="104">MODEL BENCHMARK</text>
+<text class="sans title tx" x="68" y="188">pelican-bench</text>
+<text class="sans tag mu" x="72" y="250">The same prompt for every model.</text>
+<text class="sans tag mu" x="72" y="290">One attempt, written blind.</text>
+<text class="sans tag mu" x="72" y="330">Judged blind, on one leaderboard.</text>
+<g fill="none" stroke="#5a5955" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M852 210 H874 C905.0 210 905.0 93 936 93"/>
+<path d="M852 210 H874 C905.0 210 905.0 171 936 171"/>
+<path d="M852 210 H874 C905.0 210 905.0 249 936 249"/>
+<path d="M852 210 H874 C905.0 210 905.0 327 936 327"/>
+</g>
+<rect x="640" y="160.0" width="212" height="100" rx="14" fill="#212121" stroke="#333332" stroke-width="1.5"/>
+<circle cx="662" cy="192" r="5" fill="#d97757"/>
+<text class="sans node tx" x="676" y="200">One prompt</text>
+<text class="sans sub mu" x="676" y="232">Three.js scene</text>
+<text class="mono cap clay" x="642" y="298.0">one attempt</text>
+<rect x="936" y="69.0" width="84" height="48" rx="12" fill="#212121" stroke="#333332" stroke-width="1.5"/>
+<circle cx="958" cy="93" r="5" fill="#9bb07c"/>
+<text class="sans node tx" x="974" y="101">A</text>
+<text class="mono cap sage" x="1042" y="100">written blind</text>
+<rect x="936" y="147.0" width="84" height="48" rx="12" fill="#212121" stroke="#333332" stroke-width="1.5"/>
+<circle cx="958" cy="171" r="5" fill="#9bb07c"/>
+<text class="sans node tx" x="974" y="179">B</text>
+<text class="mono cap sage" x="1042" y="178">same capture</text>
+<rect x="936" y="225.0" width="84" height="48" rx="12" fill="#212121" stroke="#333332" stroke-width="1.5"/>
+<circle cx="958" cy="249" r="5" fill="#9bb07c"/>
+<text class="sans node tx" x="974" y="257">C</text>
+<text class="mono cap sage" x="1042" y="256">blind judges</text>
+<rect x="936" y="303.0" width="84" height="48" rx="12" fill="#212121" stroke="#333332" stroke-width="1.5"/>
+<circle cx="958" cy="327" r="5" fill="#9bb07c"/>
+<text class="sans node tx" x="974" y="335">D</text>
+<text class="mono cap sage" x="1042" y="334">one rubric</text>
+</svg>

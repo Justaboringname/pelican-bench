@@ -2,15 +2,16 @@
   "model": "claude-haiku-5-5",
   "name": "Claude Haiku 5.5",
   "tasks": {
-    "pelican-bicycle": {
+    "pelican-3d": {
       "date": "2026-12-12",
       "harness": "claude-code-workflow",
       "effort": "high",
-      "note": "Claude Code Workflow agent (the harness also relays the session's triggering user request to every agent, identical for all four); model and single Write call verified from the transcript",
-      "bytes": 5960,
-      "sha256": "33916eac512daaf1f6aac221caece54db588005a6e41d25907d83587d93a99f3",
+      "note": "Claude Code Workflow agent, single pass (the harness also relays the session's latest user message to every agent, identical for all four); model and single Write call verified from the transcript",
+      "bytes": 24878,
+      "lines": 640,
+      "sha256": "b0f2a049a8891d93454f86e010ffbb3f6746faf6d12334a51cd2b3cf2b3e27f2",
       "reply_had_extra_text": false,
-      "problems": []
+      "notes": []
     }
   }
 }

@@ -2,5 +2,7 @@ __pycache__/
 .DS_Store
 # per-judge shuffled copies and prompts hold machine paths; rebuilt by `bench.py round`
 rounds/*/blind/
-# self-contained human judging page (embeds every render); rebuilt by `bench.py score`
+# self-contained human judging page (embeds every frame sheet); rebuilt by `bench.py score`
 rounds/*/gallery.html
+# raw frames; the six-frame sheet.jpg per entry is kept
+captures/*/*/*.png

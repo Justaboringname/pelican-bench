@@ -1,0 +1,110 @@
+{
+  "claude-haiku-5-5": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 61,
+    "frame_times": {
+      "T1": 3.5,
+      "T2": 4.0,
+      "T3": 4.5,
+      "T4": 5.0
+    },
+    "animation_change": 0.1035,
+    "drag_change": 0.1057,
+    "zoom_change": 0.1004,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "b0f2a049a8891d93454f86e010ffbb3f6746faf6d12334a51cd2b3cf2b3e27f2",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "claude-mythos-5-2": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 61,
+    "frame_times": {
+      "T1": 3.1,
+      "T2": 3.6,
+      "T3": 4.1,
+      "T4": 4.6
+    },
+    "animation_change": 0.122,
+    "drag_change": 0.4398,
+    "zoom_change": 0.4187,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "b8b3c8b537b528f779211e4ba883a336c745566d06136d6e5052f00aa3f4bf60",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "claude-opus-5-5": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 61,
+    "frame_times": {
+      "T1": 3.2,
+      "T2": 3.7,
+      "T3": 4.2,
+      "T4": 4.7
+    },
+    "animation_change": 0.2683,
+    "drag_change": 0.4275,
+    "zoom_change": 0.412,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "b5e7bc005524e5d9245e05203da440da199a9ffab2d7b79418339dc0b6102875",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "claude-sonnet-5-5": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 61,
+    "frame_times": {
+      "T1": 3.0,
+      "T2": 3.5,
+      "T3": 4.0,
+      "T4": 4.5
+    },
+    "animation_change": 0.1973,
+    "drag_change": 0.739,
+    "zoom_change": 0.4942,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "682b091f607a4f1963cbb501ecddc8e1cc07d8bb4f62b1eb9811d269383ae45b",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  }
+}

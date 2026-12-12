@@ -2,15 +2,16 @@
   "model": "claude-mythos-5-2",
   "name": "Claude Mythos 5.2",
   "tasks": {
-    "pelican-bicycle": {
+    "pelican-3d": {
       "date": "2026-12-12",
       "harness": "claude-code-workflow",
       "effort": "high",
-      "note": "Claude Code Workflow agent (the harness also relays the session's triggering user request to every agent, identical for all four); model and single Write call verified from the transcript",
-      "bytes": 12573,
-      "sha256": "05337da5a4b5cdcbc525b1ddddfd89b39894119659993fe8faf7c3a9c854bf7e",
+      "note": "Claude Code Workflow agent, single pass (the harness also relays the session's latest user message to every agent, identical for all four); model and single Write call verified from the transcript",
+      "bytes": 38918,
+      "lines": 522,
+      "sha256": "b8b3c8b537b528f779211e4ba883a336c745566d06136d6e5052f00aa3f4bf60",
       "reply_had_extra_text": false,
-      "problems": []
+      "notes": []
     }
   }
 }
