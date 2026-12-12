@@ -1,0 +1,733 @@
+#!/usr/bin/env python3
+"""pelican-bench: one fixed prompt, one attempt per model, blind judging, one leaderboard.
+
+  bench.py prompt [--out PATH]              print the exact contestant prompt
+  bench.py jobs-draw OUT_DIR MODEL_ID...    ready-to-run copy of workflows/draw.js (Claude Code)
+  bench.py add MODEL_ID FILE [--name ...]   file a model's answer under submissions/
+  bench.py check                            validate every submission against the task rules
+  bench.py render                           SVG -> PNG (Playwright WebKit, 1200x900, white)
+  bench.py round --primary ID [--cross ID...]   new blind round: shuffled images + judge script
+  bench.py ingest FILE [--slot SLOT]        store judge output (workflow result or one judgment)
+  bench.py human FILE                       store the judgment saved from gallery.html
+  bench.py score                            leaderboard, results.json, gallery, contact sheets
+"""
+import argparse
+import base64
+import datetime
+import hashlib
+import html
+import json
+import random
+import re
+import shutil
+import statistics
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TASKS, SUBS, RENDERS, ROUNDS = ROOT / "tasks", ROOT / "submissions", ROOT / "renders", ROOT / "rounds"
+W, H, MAX_BYTES = 1200, 900, 60000
+SVG_NS = "http://www.w3.org/2000/svg"
+FORBIDDEN = {"text", "tspan", "textPath", "image", "foreignObject", "script", "animate",
+             "animateTransform", "animateMotion", "set", "iframe", "video", "audio", "canvas"}
+BAD_CSS = re.compile(r"@import|@font-face|@keyframes|animation\s*:|url\(\s*['\"]?(?!#)", re.I)
+
+# Models the Claude Code workflows can run, and the alias the Workflow tool takes for each.
+# None means "leave the model unset": the agent then inherits the session's model, so that entry
+# is only valid when the session itself runs on that model. Check the transcripts afterwards.
+CC_ALIAS = {
+    "claude-haiku-5-5": "haiku",
+    "claude-sonnet-5-5": "sonnet",
+    "claude-opus-5-5": "opus",
+    "claude-mythos-5-2": None,
+}
+
+
+def die(msg):
+    sys.exit(f"bench: {msg}")
+
+
+def read_json(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def write_json(p, obj):
+    Path(p).parent.mkdir(parents=True, exist_ok=True)
+    Path(p).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def rubric(task):
+    return read_json(TASKS / task / "rubric.json")
+
+
+def task_prompt(task, out=None):
+    text = (TASKS / task / "TASK.md").read_text(encoding="utf-8").rstrip("\n")
+    return text + (f"\n\nOutput path: {out}\n" if out else "\n")
+
+
+def entries(task):
+    if not SUBS.exists():
+        return []
+    return sorted(d.name for d in SUBS.iterdir() if (d / f"{task}.svg").exists())
+
+
+def meta(model):
+    p = SUBS / model / "meta.json"
+    return read_json(p) if p.exists() else {"model": model, "name": model, "tasks": {}}
+
+
+def name_of(model):
+    return meta(model).get("name", model)
+
+
+def labels(n):
+    out = []
+    for i in range(n):
+        s = ""
+        while True:
+            s = chr(65 + i % 26) + s
+            i = i // 26 - 1
+            if i < 0:
+                break
+        out.append(s)
+    return out
+
+
+def round_dir(rid=None):
+    ids = sorted(d.name for d in ROUNDS.glob("[0-9]*") if d.is_dir()) if ROUNDS.exists() else []
+    if not ids:
+        die("no rounds yet: run `bench.py round`")
+    rid = rid or ids[-1]
+    if rid not in ids:
+        die(f"no round {rid}")
+    return ROUNDS / rid
+
+
+# ── submissions ──────────────────────────────────────────────────────────────
+
+def extract_svg(text):
+    """The SVG document inside a reply, and whether the reply had anything else in it."""
+    a, b = text.find("<svg"), text.rfind("</svg>")
+    if a < 0 or b < a:
+        return None, False
+    svg = text[a:b + 6]
+    rest = re.sub(r"<\?xml[^>]*\?>|<!DOCTYPE[^>]*>", "", text[:a] + text[b + 6:])
+    return svg.strip() + "\n", bool(rest.strip())
+
+
+def check_svg(data):
+    """Rule violations of one SVG (bytes), as a list of short messages."""
+    out = []
+    if len(data) > MAX_BYTES:
+        out.append(f"{len(data)} bytes, limit {MAX_BYTES}")
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as e:
+        return out + [f"not well-formed XML ({e})"]
+    if root.tag != f"{{{SVG_NS}}}svg":
+        out.append("root is not <svg> in the SVG namespace")
+    try:
+        vb = [float(x) for x in re.split(r"[\s,]+", (root.get("viewBox") or "").strip())]
+    except ValueError:
+        vb = []
+    if vb != [0, 0, 800, 600]:
+        out.append(f"viewBox is {root.get('viewBox')!r}, not '0 0 800 600'")
+    for el in root.iter():
+        tag = el.tag.split("}")[-1] if isinstance(el.tag, str) else ""
+        if tag in FORBIDDEN:
+            out.append(f"<{tag}> is not allowed")
+        if tag == "style" and BAD_CSS.search(el.text or ""):
+            out.append("<style> has an external reference or animation")
+        for k, v in el.attrib.items():
+            k = k.split("}")[-1]
+            if k == "href" and not v.strip().startswith("#"):
+                out.append("external href")
+            elif k.lower().startswith("on"):
+                out.append(f"event handler {k}")
+            elif BAD_CSS.search(v):
+                out.append(f"external reference or animation in {k}")
+    return list(dict.fromkeys(out))
+
+
+def run_script(template, payload, dest):
+    """A copy of a workflow script with its jobs baked in, so nothing has to be pasted into args."""
+    src = (ROOT / "workflows" / template).read_text(encoding="utf-8")
+    if src.count("let A = args") != 1:
+        die(f"workflows/{template}: expected exactly one `let A = args`")
+    Path(dest).parent.mkdir(parents=True, exist_ok=True)
+    Path(dest).write_text(src.replace("let A = args", "let A = " + json.dumps(payload, ensure_ascii=False)), encoding="utf-8")
+    return dest
+
+
+def cmd_prompt(a):
+    sys.stdout.write(task_prompt(a.task, a.out))
+
+
+def cmd_jobs_draw(a):
+    jobs = []
+    for m in a.models:
+        if m not in CC_ALIAS:
+            die(f"{m} is not a Claude Code model: run it in its own harness with `bench.py prompt`, then `bench.py add`")
+        out = Path(a.out_dir).resolve() / m / f"{a.task}.svg"
+        if out.exists():
+            die(f"{out} already exists: one attempt per model, use a fresh OUT_DIR")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        jobs.append({"id": m, "agent_model": CC_ALIAS[m], "out": str(out)})
+    # workflows/draw.js builds each prompt as task_prompt + "\n\nOutput path: " + out + "\n", same as task_prompt()
+    script = run_script("draw.js", {"effort": a.effort, "task_prompt": task_prompt(a.task).rstrip("\n"), "jobs": jobs},
+                        Path(a.out_dir).resolve() / "draw-run.js")
+    print(f"{len(jobs)} draw jobs, effort {a.effort}\nrun with the Workflow tool: scriptPath = {script}")
+
+
+def cmd_add(a):
+    svg, extra = extract_svg(Path(a.file).read_text(encoding="utf-8", errors="replace"))
+    if svg is None:
+        die(f"no <svg>…</svg> in {a.file}")
+    dest = SUBS / a.model / f"{a.task}.svg"
+    if dest.exists() and not a.replace:
+        die(f"{dest.relative_to(ROOT)} exists: one attempt per model (--replace to overwrite)")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(svg, encoding="utf-8")
+    m = meta(a.model)
+    if a.name:
+        m["name"] = a.name
+    problems = check_svg(svg.encode("utf-8"))
+    m["tasks"][a.task] = {
+        "date": a.date or today(), "harness": a.harness, "effort": a.effort, "note": a.note,
+        "bytes": len(svg.encode("utf-8")), "sha256": sha(dest),
+        "reply_had_extra_text": extra, "problems": problems,
+    }
+    write_json(SUBS / a.model / "meta.json", m)
+    print(f"added {a.model} ({m['name']}): {len(svg.encode('utf-8'))} bytes" +
+          (f", problems: {'; '.join(problems)}" if problems else ", rules OK"))
+
+
+def cmd_check(a):
+    bad = 0
+    for m in entries(a.task):
+        problems = check_svg((SUBS / m / f"{a.task}.svg").read_bytes())
+        bad += bool(problems)
+        print(f"{'FAIL' if problems else 'ok  '} {m}" + (": " + "; ".join(problems) if problems else ""))
+    sys.exit(1 if bad else 0)
+
+
+# ── rendering ────────────────────────────────────────────────────────────────
+
+RENDER_HTML = ('<!doctype html><html><body style="margin:0;background:#fff">'
+               '<img style="display:block;width:%dpx;height:%dpx;object-fit:contain" '
+               'src="data:image/svg+xml;base64,%s"></body></html>')
+
+
+def browser():
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        die("rendering needs Playwright: pip install playwright && playwright install webkit")
+    return sync_playwright()
+
+
+def shot(page, content, png, full_page=False):
+    page.set_content(content)
+    page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(() => 0)))")
+    Path(png).parent.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(png), full_page=full_page)
+
+
+def do_render(task, force=False):
+    """Render every submission that has no up-to-date PNG. The SVG is loaded as an <img>, so
+    scripts and external resources cannot run even if a submission breaks the rules."""
+    out_dir = RENDERS / task
+    idx_p = out_dir / "index.json"
+    idx = read_json(idx_p) if idx_p.exists() else {}
+    todo = []
+    for m in entries(task):
+        svg, png = SUBS / m / f"{task}.svg", out_dir / f"{m}.png"
+        if force or not png.exists() or idx.get(m, {}).get("sha256") != sha(svg):
+            todo.append((m, svg, png))
+    if todo:
+        with browser() as p:
+            b = p.webkit.launch()
+            page = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+            for m, svg, png in todo:
+                shot(page, RENDER_HTML % (W, H, base64.b64encode(svg.read_bytes()).decode()), png)
+                idx[m] = {"sha256": sha(svg), "renderer": f"playwright-webkit {b.version}", "size": [W, H]}
+                print(f"rendered {m}")
+            b.close()
+        write_json(idx_p, idx)
+    return idx
+
+
+def cmd_render(a):
+    do_render(a.task, a.force)
+
+
+# ── blind rounds ─────────────────────────────────────────────────────────────
+
+def judge_prompt(rb, labs, slot_dir):
+    fmt = "\n".join([
+        "{",
+        '  "images": [',
+        "    {",
+        f'      "label": "{labs[0]}",',
+        '      "checklist": {' + ", ".join(f'"{c["id"]}": true|false' for c in rb["checklist"]) + "},",
+        '      "scores": {' + ", ".join(f'"{d["id"]}": 0-10' for d in rb["dimensions"]) + "},",
+        '      "note": "one sentence"',
+        "    }",
+        "  ],",
+        '  "ranking": ["best label", "…", "worst label"]',
+        "}",
+    ])
+    subs = {
+        "PROMPT": rb["prompt_summary"],
+        "N": str(len(labs)),
+        "IMAGES": "\n".join(f"- {lab}: `{slot_dir / (lab + '.png')}`" for lab in labs),
+        "CHECKLIST": "\n".join(f"- `{c['id']}` {c['text']}" for c in rb["checklist"]),
+        "DIMENSIONS": "\n".join(f"- `{d['id']}` {d['name']}: {d['text']}" for d in rb["dimensions"]),
+        "FORMAT": fmt,
+    }
+    text = (ROOT / "JUDGE.md").read_text(encoding="utf-8")
+    for k, v in subs.items():
+        text = text.replace("{{" + k + "}}", v)
+    return text
+
+
+def judge_schema(rb, labs):
+    n = len(labs)
+    items = [c["id"] for c in rb["checklist"]]
+    dims = [d["id"] for d in rb["dimensions"]]
+    return {
+        "type": "object", "required": ["images", "ranking"],
+        "properties": {
+            "images": {"type": "array", "minItems": n, "maxItems": n, "items": {
+                "type": "object", "required": ["label", "checklist", "scores", "note"],
+                "properties": {
+                    "label": {"type": "string", "enum": labs},
+                    "checklist": {"type": "object", "required": items,
+                                  "properties": {i: {"type": "boolean"} for i in items}},
+                    "scores": {"type": "object", "required": dims,
+                               "properties": {d: {"type": "integer", "minimum": 0, "maximum": 10} for d in dims}},
+                    "note": {"type": "string"},
+                }}},
+            "ranking": {"type": "array", "minItems": n, "maxItems": n, "items": {"type": "string", "enum": labs}},
+        },
+    }
+
+
+def cmd_round(a):
+    ents = entries(a.task)
+    if len(ents) < 2:
+        die("a round needs at least two submissions")
+    do_render(a.task)
+    rb = rubric(a.task)
+    rid = f"{1 + max([int(d.name) for d in ROUNDS.glob('[0-9]*') if d.is_dir()] or [0]):03d}"
+    rdir = ROUNDS / rid
+    seed = a.seed if a.seed is not None else random.SystemRandom().randrange(10 ** 9)
+    rng = random.Random(seed)
+    labs = labels(len(ents))
+    key = {"round": rid, "task": a.task, "rubric_version": rb["version"], "date": today(), "seed": seed,
+           "entries": {m: sha(SUBS / m / f"{a.task}.svg") for m in ents}, "judges": []}
+    jobs, seen = [], {}
+    for model, role in [(m, "primary") for m in a.primary] + [(m, "cross") for m in a.cross] + [("human", "human")]:
+        seen[model] = seen.get(model, 0) + 1
+        slot = model if seen[model] == 1 else f"{model}-{seen[model]}"
+        order = ents[:]
+        rng.shuffle(order)  # every judge gets its own labelling, so label position cancels out
+        for lab, m in zip(labs, order):
+            dest = rdir / "blind" / slot / f"{lab}.png"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(RENDERS / a.task / f"{m}.png", dest)
+        key["judges"].append({"slot": slot, "model": model, "role": role, "labels": dict(zip(labs, order))})
+        if role != "human":
+            prompt_file = rdir / "blind" / slot / "PROMPT.md"
+            prompt_file.write_text(judge_prompt(rb, labs, rdir / "blind" / slot), encoding="utf-8")
+            jobs.append({"slot": slot, "model": model, "claude_code": model in CC_ALIAS,
+                         "agent_model": CC_ALIAS.get(model), "prompt_file": str(prompt_file)})
+    write_json(rdir / "key.json", key)
+    script = run_script("judge.js", {"schema": judge_schema(rb, labs), "jobs": jobs}, rdir / "blind" / "judge-run.js")
+    print(f"round {rid}: {len(ents)} entries, {len(jobs)} AI judges\nrun with the Workflow tool: scriptPath = {script}")
+
+
+def judgment_problems(j, labs, rb):
+    if not isinstance(j, dict) or not isinstance(j.get("images"), list):
+        return ["no images list"]
+    out = []
+    if sorted(im.get("label") for im in j["images"]) != sorted(labs):
+        out.append("images do not cover every label exactly once")
+    if sorted(j.get("ranking") or []) != sorted(labs):
+        out.append("ranking is not a permutation of the labels")
+    for im in j["images"]:
+        for c in rb["checklist"]:
+            if not isinstance((im.get("checklist") or {}).get(c["id"]), bool):
+                out.append(f"{im.get('label')}: checklist {c['id']} missing")
+        for d in rb["dimensions"]:
+            v = (im.get("scores") or {}).get(d["id"])
+            if not isinstance(v, int) or not 0 <= v <= 10:
+                out.append(f"{im.get('label')}: score {d['id']} missing or out of range")
+    return out
+
+
+def cmd_ingest(a):
+    rdir = round_dir(a.round)
+    key = read_json(rdir / "key.json")
+    rb, labs = rubric(key["task"]), labels(len(key["entries"]))
+    slots = {jd["slot"] for jd in key["judges"] if jd["role"] != "human"}
+    data = read_json(a.file)
+    if isinstance(data, dict) and "images" in data:
+        data = [{"slot": a.slot, "judgment": data}]
+    elif isinstance(data, dict):
+        data = [{"slot": k, "judgment": v} for k, v in data.items()]
+    for it in data:
+        slot, j = it.get("slot"), it.get("judgment")
+        if slot not in slots:
+            die(f"unknown judge slot {slot!r}; this round has {sorted(slots)}")
+        problems = judgment_problems(j, labs, rb)
+        if problems:
+            die(f"{slot}: " + "; ".join(problems[:5]))
+        write_json(rdir / "judgments" / f"{slot}.json", j)
+        print(f"stored {slot}")
+
+
+def cmd_human(a):
+    j = read_json(a.file)
+    rdir = round_dir(j.get("round") or a.round)
+    key = read_json(rdir / "key.json")
+    if sorted(j.get("ranking") or []) != labels(len(key["entries"])):
+        die("ranking is not a permutation of this round's labels")
+    write_json(rdir / "judgments" / "human.json", {"ranking": j["ranking"], "overall": j.get("overall") or {}})
+    print(f"stored human judgment for round {rdir.name}")
+    a.round = rdir.name
+    cmd_score(a)
+
+
+# ── scoring ──────────────────────────────────────────────────────────────────
+
+def mean(xs):
+    return sum(xs) / len(xs)
+
+
+def fmt(x, nd=1):
+    return "—" if x is None else (f"{x:.0f}" if float(x).is_integer() and nd == 0 else f"{x:.{nd}f}")
+
+
+def kendall_w(rank_lists, ents):
+    """Agreement between judges' rankings: 1 = identical order, 0 = unrelated."""
+    m, n = len(rank_lists), len(ents)
+    if m < 2 or n < 2:
+        return None
+    sums = [sum(r[e] for r in rank_lists) for e in ents]
+    s = sum((x - mean(sums)) ** 2 for x in sums)
+    return 12 * s / (m ** 2 * (n ** 3 - n))
+
+
+def cmd_score(a):
+    rdir = round_dir(a.round)
+    key = read_json(rdir / "key.json")
+    task, rid = key["task"], key["round"]
+    rb = rubric(task)
+    ents = list(key["entries"])
+    items = [c["id"] for c in rb["checklist"]]
+    dims = [d["id"] for d in rb["dimensions"]]
+    wc, wq = rb["weights"]["checklist"], rb["weights"]["quality"]
+
+    per = {m: {} for m in ents}  # model -> judge slot -> scores
+    ai, human, human_labels = [], None, {}
+    for jd in key["judges"]:
+        if jd["role"] == "human":
+            human_labels = jd["labels"]
+        p = rdir / "judgments" / f"{jd['slot']}.json"
+        if not p.exists():
+            continue
+        j, to_model = read_json(p), jd["labels"]
+        ranks = {to_model[lab]: i + 1 for i, lab in enumerate(j["ranking"])}
+        if jd["role"] == "human":
+            human = {"rank": ranks, "overall": {to_model[k]: v for k, v in (j.get("overall") or {}).items()}}
+            continue
+        ai.append(jd)
+        for im in j["images"]:
+            m = to_model[im["label"]]
+            failed = [i for i in items if not im["checklist"][i]]
+            chk = 100 * (len(items) - len(failed)) / len(items)
+            q = 10 * mean([im["scores"][d] for d in dims])
+            per[m][jd["slot"]] = {"score": round(wc * chk + wq * q, 1), "passed": len(items) - len(failed),
+                                  "quality": round(q, 1), "dims": {d: im["scores"][d] for d in dims},
+                                  "failed": failed, "rank": ranks[m], "note": im.get("note", "")}
+    if not ai:
+        die(f"round {rid} has no AI judgments yet: run the judge jobs, then `bench.py ingest`")
+    prim = [jd["slot"] for jd in ai if jd["role"] == "primary"] or [ai[0]["slot"]]
+
+    rows = []
+    for m in ents:
+        ps = [per[m][s] for s in prim if s in per[m]]
+        every = [per[m][jd["slot"]] for jd in ai if jd["slot"] in per[m]]
+        t = meta(m)["tasks"].get(task, {})
+        rows.append({
+            "model": m, "name": name_of(m), "harness": t.get("harness"), "effort": t.get("effort"),
+            "problems": t.get("problems") or [],
+            "score": round(mean([p["score"] for p in ps]), 1),
+            "passed": mean([p["passed"] for p in ps]),
+            "quality": round(mean([p["quality"] for p in ps]), 1),
+            "dims": {d: mean([p["dims"][d] for p in ps]) for d in dims},
+            "judge_rank": mean([p["rank"] for p in ps]),
+            "all_score": round(mean([p["score"] for p in every]), 1),
+            "all_sd": round(statistics.stdev([p["score"] for p in every]), 1) if len(every) > 1 else None,
+            "all_rank": round(mean([p["rank"] for p in every]), 2),
+            "human_rank": human["rank"].get(m) if human else None,
+            "human_overall": human["overall"].get(m) if human else None,
+            "by_judge": per[m],
+        })
+    rows.sort(key=lambda r: (-r["score"], r["judge_rank"], r["all_rank"]))
+    for i, r in enumerate(rows):
+        r["place"] = i + 1
+
+    rank_lists = [{m: per[m][jd["slot"]]["rank"] for m in ents} for jd in ai]
+    selfs = []
+    for jd in ai:
+        if jd["model"] in per and jd["slot"] in per[jd["model"]]:
+            mine = per[jd["model"]][jd["slot"]]
+            others = [v for s, v in per[jd["model"]].items() if s != jd["slot"]]
+            selfs.append({"judge": jd["slot"], "model": jd["model"], "self_rank": mine["rank"], "self_score": mine["score"],
+                          "others_rank": round(mean([o["rank"] for o in others]), 2) if others else None,
+                          "others_score": round(mean([o["score"] for o in others]), 1) if others else None})
+    results = {"round": rid, "task": task, "rubric_version": rb["version"], "date": key["date"],
+               "judges": [{k: jd[k] for k in ("slot", "model", "role")} for jd in ai],
+               "human": bool(human), "kendall_w": kendall_w(rank_lists, ents), "self_judging": selfs, "entries": rows}
+    write_json(rdir / "results.json", results)
+
+    # contact sheets and gallery
+    idx = read_json(RENDERS / task / "index.json")
+    open_cards = [(RENDERS / task / f"{r['model']}.png", f"{r['place']} · {r['name']}",
+                   f"{fmt(r['score'])} pts · checklist {fmt(r['passed'], 0)}/{len(items)} · quality {fmt(r['quality'])}")
+                  for r in rows]
+    blind_cards = [(RENDERS / task / f"{m}.png", lab, "") for lab, m in human_labels.items()]
+    with browser() as p:
+        b = p.webkit.launch()
+        sheet(b, open_cards, rdir / "sheet.jpg", f"pelican-bench · round {rid}", rb["prompt_summary"])
+        sheet(b, blind_cards, rdir / "sheet-blind.jpg", f"pelican-bench · round {rid} · blind", rb["prompt_summary"])
+        b.close()
+    gallery(rdir, rid, task, rb, rows, human_labels, ai)
+
+    # leaderboard
+    jname = lambda jd: name_of(jd["model"]) + (" #" + jd["slot"].rsplit("-", 1)[1] if jd["slot"] != jd["model"] else "")
+    L = [f"# Leaderboard · {task}", "",
+         f"Round {rid} · {key['date']} · rubric v{rb['version']} · primary judge: "
+         f"{', '.join(jname(jd) for jd in ai if jd['slot'] in prim)} · {len(ai)} AI judge{'s' if len(ai) > 1 else ''}"
+         f"{' + human' if human else ''} · {next(iter(idx.values()))['renderer']}", "",
+         f"![round {rid}](rounds/{rid}/sheet.jpg)", "",
+         "| # | Model | Score | Checklist | " + " | ".join(d["name"] for d in rb["dimensions"]) + " | All judges | Human | Via |",
+         "|---|---|---|---|" + "---|" * len(dims) + "---|---|---|"]
+    for r in rows:
+        allj = fmt(r["all_score"]) + (f" ± {fmt(r['all_sd'])}" if r["all_sd"] is not None else "") + f" · rank {fmt(r['all_rank'], 2)}"
+        hum = "—" if r["human_rank"] is None else f"#{r['human_rank']}" + (f" ({r['human_overall']}/10)" if r["human_overall"] else "")
+        L.append(f"| {r['place']} | {r['name']}{' ⚠' if r['problems'] else ''} | **{fmt(r['score'])}** | {fmt(r['passed'], 0)}/{len(items)} | "
+                 + " | ".join(fmt(r["dims"][d], 0) for d in dims) + f" | {allj} | {hum} | {r['harness'] or '—'} |")
+    L += ["", f"Score (0–100) = {wc:.0%} checklist ({len(items)} yes/no items) + {wq:.0%} quality "
+              f"(mean of {len(dims)} dimensions, 0–10 each), from the primary judge. "
+              "“All judges” is the mean ± sd of that score over every AI judge, and their mean rank. "
+              "One drawing per model and one round: treat gaps of a few points as noise.", ""]
+    if any(r["problems"] for r in rows):
+        L += ["⚠ rule violations: " + "; ".join(f"{r['name']}: {', '.join(r['problems'])}" for r in rows if r["problems"]), ""]
+    L += ["## Every judge", "", "Score (rank given). `*` marks a judge scoring its own drawing.", "",
+          "| Model | " + " | ".join(jname(jd) for jd in ai) + " |", "|---|" + "---|" * len(ai)]
+    for r in rows:
+        cells = []
+        for jd in ai:
+            v = r["by_judge"].get(jd["slot"])
+            cells.append("—" if not v else f"{fmt(v['score'])} (#{v['rank']}){'*' if jd['model'] == r['model'] else ''}")
+        L.append(f"| {r['name']} | " + " | ".join(cells) + " |")
+    if results["kendall_w"] is not None:
+        L += ["", f"Ranking agreement between AI judges (Kendall's W, 1 = same order): {results['kendall_w']:.2f}"]
+    if any(s["others_rank"] is not None for s in selfs):
+        L.append("")
+    for s in selfs:
+        if s["others_rank"] is not None:
+            L.append(f"- {name_of(s['model'])} judging itself: rank #{s['self_rank']}, {fmt(s['self_score'])} pts; "
+                     f"the other judges gave it rank {fmt(s['others_rank'], 2)}, {fmt(s['others_score'])} pts.")
+    text_of = {c["id"]: c["text"] for c in rb["checklist"]}
+    L += ["", "## What the primary judge saw", ""]
+    for r in rows:
+        v = r["by_judge"][prim[0]]
+        L.append(f"- **{r['name']}**: {v['note']}" + (f" Failed: {'; '.join(text_of[i].rstrip('.') for i in v['failed'])}." if v["failed"] else " Passed every checklist item."))
+    (ROOT / "LEADERBOARD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(f"{r['place']}. {r['name']:<22} {fmt(r['score']):>5}  checklist {fmt(r['passed'], 0)}/{len(items)}  "
+                    f"all-judge rank {fmt(r['all_rank'], 2)}" for r in rows))
+    print(f"wrote LEADERBOARD.md, {rdir.relative_to(ROOT)}/results.json, sheet.jpg, sheet-blind.jpg, gallery.html")
+
+
+def b64png(path):
+    return "data:image/png;base64," + base64.b64encode(Path(path).read_bytes()).decode()
+
+
+def sheet(b, cards, png, title, subtitle):
+    cols = 2 if len(cards) <= 4 else 3 if len(cards) <= 9 else 4
+    width = cols * 600 + (cols - 1) * 20 + 56
+    cells = "".join(
+        f'<div><img src="{b64png(p)}" style="display:block;width:600px;height:450px;background:#fff;border-radius:8px">'
+        f'<div style="margin-top:10px;font-size:18px;font-weight:600">{html.escape(cap)}</div>'
+        f'<div style="color:#999;font-size:14px">{html.escape(sub)}</div></div>' for p, cap, sub in cards)
+    page = b.new_page(viewport={"width": width, "height": 600}, device_scale_factor=2)
+    shot(page, f'<!doctype html><html><body style="margin:0;background:#181818;color:#e6e6e6;'
+               f'font:16px -apple-system,Helvetica,Arial,sans-serif"><div style="padding:28px">'
+               f'<div style="font-size:22px;font-weight:600">{html.escape(title)}</div>'
+               f'<div style="color:#999;margin:4px 0 20px">{html.escape(subtitle)}</div>'
+               f'<div style="display:grid;grid-template-columns:repeat({cols},600px);gap:24px 20px">{cells}</div>'
+               f'</div></body></html>', png, full_page=True)
+    page.close()
+
+
+def gallery(rdir, rid, task, rb, rows, human_labels, ai):
+    by_model = {r["model"]: r for r in rows}
+    n = len(human_labels)
+    cards = ""
+    for lab, m in human_labels.items():
+        cards += (f'<section class="card" data-label="{lab}"><img src="{b64png(RENDERS / task / (m + ".png"))}" alt="Drawing {lab}">'
+                  f'<div class="meta"><div><span class="label">{lab}</span><span class="who"></span></div>'
+                  f'<div class="row"><span class="k">Rank</span>' + "".join(f'<button class="chip rank" data-v="{i}">{i}</button>' for i in range(1, n + 1)) + '</div>'
+                  f'<div class="row"><span class="k">Score</span>' + "".join(f'<button class="chip sc" data-v="{i}">{i}</button>' for i in range(1, 11)) + '</div>'
+                  f'<div class="ai"></div></div></section>')
+    reveal = {lab: {"name": by_model[m]["name"], "score": by_model[m]["score"], "place": by_model[m]["place"],
+                    "all_rank": by_model[m]["all_rank"], "passed": by_model[m]["passed"],
+                    "note": by_model[m]["by_judge"][next(jd["slot"] for jd in ai if jd["slot"] in by_model[m]["by_judge"])]["note"]}
+              for lab, m in human_labels.items()}
+    page = (GALLERY.replace("__ROUND__", rid).replace("__PROMPT__", html.escape(rb["prompt_summary"]))
+            .replace("__N__", str(n)).replace("__CARDS__", cards)
+            .replace("__REVEAL__", base64.b64encode(json.dumps(reveal).encode()).decode())
+            .replace("__META__", json.dumps({"round": rid, "task": task, "labels": list(human_labels), "items": len(rb["checklist"])})))
+    (rdir / "gallery.html").write_text(page, encoding="utf-8")
+
+
+GALLERY = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pelican-bench · round __ROUND__</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#181818;color:#e6e6e6;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1480px;margin:0 auto;padding:36px 24px 96px}
+h1{font-size:22px;font-weight:600;margin:0}
+.sub{color:#999;margin:4px 0 14px}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;padding:12px 0;margin-bottom:16px;background:#181818;border-bottom:1px solid #2c2c2c}
+#status{color:#999;margin-right:auto}
+.btn{font:inherit;color:#e6e6e6;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn:hover{background:#333}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:20px}
+.card{background:#202020;border:1px solid #2c2c2c;border-radius:10px;overflow:hidden}
+.card img{display:block;width:100%;height:auto;background:#fff;cursor:zoom-in}
+.meta{padding:12px 14px 14px}
+.label{font-size:17px;font-weight:600}
+.who{margin-left:10px}
+.row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.k{width:48px;color:#999;font-size:13px}
+.chip{font:inherit;font-size:13px;min-width:30px;padding:3px 0;color:#ccc;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:6px;cursor:pointer}
+.chip.on{background:#e6e6e6;color:#181818;border-color:#e6e6e6}
+.ai{display:none;margin-top:10px;color:#999;font-size:13px}
+.revealed .ai{display:block}
+table{border-collapse:collapse;margin-top:28px;display:none}
+.revealed table{display:table}
+th,td{text-align:left;padding:6px 22px 6px 0;border-bottom:1px solid #2c2c2c}
+th{color:#999;font-weight:500;font-size:13px}
+#lb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88);z-index:5;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:94vh;background:#fff;border-radius:6px}
+</style></head><body><main>
+<h1>pelican-bench · round __ROUND__</h1>
+<p class="sub">Prompt: “__PROMPT__” __N__ models, one attempt each, labels shuffled. Rank them before you reveal.</p>
+<div class="bar"><span id="status"></span><button class="btn" id="save" disabled>Save my judgment</button><button class="btn" id="reveal">Reveal models</button></div>
+<div class="grid">__CARDS__</div>
+<table><thead><tr><th>Model</th><th>Label</th><th>Judge score</th><th>Judge place</th><th>All-judge rank</th><th>Your rank</th></tr></thead><tbody id="rows"></tbody></table>
+</main><div id="lb"><img alt=""></div>
+<script>
+const META = __META__, R = JSON.parse(atob("__REVEAL__"));
+const $ = (s, r = document) => [...r.querySelectorAll(s)];
+const rank = {}, overall = {};
+let revealed = false, saved = false;
+function paint() {
+  $('.card').forEach(c => {
+    const l = c.dataset.label;
+    $('.rank', c).forEach(b => b.classList.toggle('on', rank[l] === +b.dataset.v));
+    $('.sc', c).forEach(b => b.classList.toggle('on', overall[l] === +b.dataset.v));
+  });
+  const n = Object.keys(rank).length, done = n === META.labels.length;
+  document.getElementById('save').disabled = !done;
+  document.getElementById('status').textContent = saved
+    ? `Saved to Downloads. Then run: python3 bench.py human ~/Downloads/pelican-bench-${META.round}-human.json`
+    : done ? 'Ranking complete. Save it, then reveal.' : `Rank every drawing, 1 = best (${n}/${META.labels.length}). Score 1–10 is optional.`;
+  if (revealed) {
+    document.getElementById('rows').innerHTML = META.labels.slice().sort((a, b) => R[a].place - R[b].place).map(l =>
+      `<tr><td>${R[l].name}</td><td>${l}</td><td>${R[l].score.toFixed(1)}</td><td>#${R[l].place}</td><td>${R[l].all_rank.toFixed(2)}</td><td>${rank[l] ? '#' + rank[l] : '—'}</td></tr>`).join('');
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.chip');
+  if (b) {
+    const l = b.closest('.card').dataset.label, v = +b.dataset.v;
+    if (b.classList.contains('rank')) {
+      if (rank[l] === v) delete rank[l];
+      else { for (const k in rank) if (rank[k] === v) delete rank[k]; rank[l] = v; }
+    } else if (overall[l] === v) delete overall[l]; else overall[l] = v;
+    saved = false;
+    return paint();
+  }
+  const lb = document.getElementById('lb');
+  if (e.target.closest('.card img')) { lb.firstChild.src = e.target.src; lb.classList.add('on'); }
+  else if (e.target.closest('#lb')) lb.classList.remove('on');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lb').classList.remove('on'); });
+document.getElementById('reveal').onclick = () => {
+  revealed = true;
+  document.body.classList.add('revealed');
+  $('.card').forEach(c => {
+    const r = R[c.dataset.label];
+    c.querySelector('.who').textContent = r.name;
+    c.querySelector('.ai').textContent = `Judge: ${r.score.toFixed(1)} pts, place #${r.place}, checklist ${r.passed}/${META.items}. ${r.note}`;
+  });
+  paint();
+};
+document.getElementById('save').onclick = () => {
+  const ranking = META.labels.slice().sort((a, b) => rank[a] - rank[b]);
+  const blob = new Blob([JSON.stringify({round: META.round, task: META.task, slot: 'human', ranking, overall}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `pelican-bench-${META.round}-human.json`;
+  a.click();
+  saved = true;
+  paint();
+};
+paint();
+</script></body></html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--task", default="pelican-bicycle")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("prompt"); s.add_argument("--out"); s.set_defaults(fn=cmd_prompt)
+    s = sub.add_parser("jobs-draw"); s.add_argument("out_dir"); s.add_argument("models", nargs="+")
+    s.add_argument("--effort", default="high"); s.set_defaults(fn=cmd_jobs_draw)
+    s = sub.add_parser("add"); s.add_argument("model"); s.add_argument("file")
+    for opt in ("name", "harness", "effort", "note", "date"):
+        s.add_argument("--" + opt)
+    s.add_argument("--replace", action="store_true"); s.set_defaults(fn=cmd_add)
+    s = sub.add_parser("check"); s.set_defaults(fn=cmd_check)
+    s = sub.add_parser("render"); s.add_argument("--force", action="store_true"); s.set_defaults(fn=cmd_render)
+    s = sub.add_parser("round"); s.add_argument("--primary", nargs="+", required=True)
+    s.add_argument("--cross", nargs="*", default=[]); s.add_argument("--seed", type=int); s.set_defaults(fn=cmd_round)
+    s = sub.add_parser("ingest"); s.add_argument("file"); s.add_argument("--slot"); s.add_argument("--round"); s.set_defaults(fn=cmd_ingest)
+    s = sub.add_parser("human"); s.add_argument("file"); s.add_argument("--round"); s.set_defaults(fn=cmd_human)
+    s = sub.add_parser("score"); s.add_argument("--round"); s.set_defaults(fn=cmd_score)
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

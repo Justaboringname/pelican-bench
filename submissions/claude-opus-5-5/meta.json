@@ -1,0 +1,16 @@
+{
+  "model": "claude-opus-5-5",
+  "name": "Claude Opus 5.5",
+  "tasks": {
+    "pelican-bicycle": {
+      "date": "2026-12-12",
+      "harness": "claude-code-workflow",
+      "effort": "high",
+      "note": "Claude Code Workflow agent (the harness also relays the session's triggering user request to every agent, identical for all four); model and single Write call verified from the transcript",
+      "bytes": 9088,
+      "sha256": "006a46075bdf4b13d1680d8196089e9fa45120b87fe05bb585a3579dc31e29d4",
+      "reply_had_extra_text": false,
+      "problems": []
+    }
+  }
+}

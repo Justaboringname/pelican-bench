@@ -1,0 +1,142 @@
+{
+  "images": [
+    {
+      "label": "A",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": true,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 7,
+        "bicycle": 8,
+        "riding": 8,
+        "coherence": 8,
+        "craft": 7
+      },
+      "note": "Biggest strength is a complete, correctly connected bicycle (saddle, dashed chain, crank, both pedals) with the bird properly seated, feet on pedals and wingtip on the grip; biggest flaw is the pelican's anatomy, with a tiny head and thin neck against an oversized bill and long stilt-like legs."
+    },
+    {
+      "label": "B",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": false,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 5,
+        "bicycle": 5,
+        "riding": 5,
+        "coherence": 4,
+        "craft": 5
+      },
+      "note": "Biggest strength is a clean, readable frame with the feet placed on both pedals; biggest flaw is the grey pipe-like arm sprouting from a white knob at the neck base that overlaps the wing and overshoots the stub handlebar, alongside a missing saddle and chain."
+    },
+    {
+      "label": "C",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": false,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 6,
+        "bicycle": 6,
+        "riding": 6,
+        "coherence": 6,
+        "craft": 6
+      },
+      "note": "Biggest strength is the dynamic forward-leaning riding pose with a clear handlebar grip and soft, pleasant shading; biggest flaw is the weak limb anatomy (a separate tube arm besides the wing, noodle legs ending in a bare hook for a foot) and no visible saddle."
+    },
+    {
+      "label": "D",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": true,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 8,
+        "bicycle": 8,
+        "riding": 8,
+        "coherence": 8,
+        "craft": 8
+      },
+      "note": "Biggest strength is the polished, characterful illustration with a convincing pelican (crest, hooked bill, pouch, webbed feet on the pedals) in a full beach scene; biggest flaw is that the handlebar is almost entirely hidden under the wingtip, with an odd pointed white thigh shape hanging across the top tube."
+    }
+  ],
+  "ranking": [
+    "D",
+    "A",
+    "C",
+    "B"
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "round": "001",
+  "task": "pelican-bicycle",
+  "rubric_version": 1,
+  "date": "2026-12-12",
+  "judges": [
+    {
+      "slot": "claude-mythos-5-2",
+      "model": "claude-mythos-5-2",
+      "role": "primary"
+    },
+    {
+      "slot": "claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "role": "cross"
+    },
+    {
+      "slot": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-5",
+      "role": "cross"
+    },
+    {
+      "slot": "claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
+      "role": "cross"
+    }
+  ],
+  "human": false,
+  "kendall_w": 0.775,
+  "self_judging": [
+    {
+      "judge": "claude-mythos-5-2",
+      "model": "claude-mythos-5-2",
+      "self_rank": 1,
+      "self_score": 90.0,
+      "others_rank": 1.0,
+      "others_score": 87.3
+    },
+    {
+      "judge": "claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "self_rank": 2,
+      "self_score": 89.0,
+      "others_rank": 2.33,
+      "others_score": 85.3
+    },
+    {
+      "judge": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-5",
+      "self_rank": 4,
+      "self_score": 65.5,
+      "others_rank": 3.0,
+      "others_score": 74.2
+    },
+    {
+      "judge": "claude-haiku-5-5",
+      "model": "claude-haiku-5-5",
+      "self_rank": 4,
+      "self_score": 66.5,
+      "others_rank": 3.33,
+      "others_score": 71.8
+    }
+  ],
+  "entries": [
+    {
+      "model": "claude-mythos-5-2",
+      "name": "Claude Mythos 5.2",
+      "harness": "claude-code-workflow",
+      "effort": "high",
+      "problems": [],
+      "score": 90.0,
+      "passed": 20.0,
+      "quality": 80.0,
+      "dims": {
+        "pelican": 8.0,
+        "bicycle": 8.0,
+        "riding": 8.0,
+        "coherence": 8.0,
+        "craft": 8.0
+      },
+      "judge_rank": 1.0,
+      "all_score": 88.0,
+      "all_sd": 2.3,
+      "all_rank": 1.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-mythos-5-2": {
+          "score": 90.0,
+          "passed": 20,
+          "quality": 80.0,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 8,
+            "riding": 8,
+            "coherence": 8,
+            "craft": 8
+          },
+          "failed": [],
+          "rank": 1,
+          "note": "Biggest strength is the polished, characterful illustration with a convincing pelican (crest, hooked bill, pouch, webbed feet on the pedals) in a full beach scene; biggest flaw is that the handlebar is almost entirely hidden under the wingtip, with an odd pointed white thigh shape hanging across the top tube."
+        },
+        "claude-opus-5-5": {
+          "score": 86.5,
+          "passed": 19,
+          "quality": 78.0,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 7,
+            "riding": 7,
+            "coherence": 8,
+            "craft": 9
+          },
+          "failed": [
+            "b5"
+          ],
+          "rank": 1,
+          "note": "Best craft and the most obvious pelican, in a full beach scene with a fish basket, but the wing hides the handlebars, so the grip is implied rather than drawn."
+        },
+        "claude-sonnet-5-5": {
+          "score": 90.0,
+          "passed": 20,
+          "quality": 80.0,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 8,
+            "riding": 7,
+            "coherence": 8,
+            "craft": 9
+          },
+          "failed": [],
+          "rank": 1,
+          "note": "Strength: a detailed pelican with a distinct wing, pouch and eye sits on a saddle of a full bicycle with chain and basket, in a rich beach scene. Flaw: the handlebar connection is hard to read and the wing hangs more than it grips."
+        },
+        "claude-haiku-5-5": {
+          "score": 85.5,
+          "passed": 19,
+          "quality": 76.0,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 7,
+            "riding": 7,
+            "coherence": 7,
+            "craft": 9
+          },
+          "failed": [
+            "b5"
+          ],
+          "rank": 1,
+          "note": "Strength: polished, clearly pelican bird with a long bill, pouch and feet on the pedals, set in a convincing beach scene; flaw: the handlebars are barely more than a stub, so the steering is weakly drawn."
+        }
+      },
+      "place": 1
+    },
+    {
+      "model": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "high",
+      "problems": [],
+      "score": 88.0,
+      "passed": 20.0,
+      "quality": 76.0,
+      "dims": {
+        "pelican": 7.0,
+        "bicycle": 8.0,
+        "riding": 8.0,
+        "coherence": 8.0,
+        "craft": 7.0
+      },
+      "judge_rank": 2.0,
+      "all_score": 86.2,
+      "all_sd": 2.8,
+      "all_rank": 2.25,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-mythos-5-2": {
+          "score": 88.0,
+          "passed": 20,
+          "quality": 76.0,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 8,
+            "riding": 8,
+            "coherence": 8,
+            "craft": 7
+          },
+          "failed": [],
+          "rank": 2,
+          "note": "Biggest strength is a complete, correctly connected bicycle (saddle, dashed chain, crank, both pedals) with the bird properly seated, feet on pedals and wingtip on the grip; biggest flaw is the pelican's anatomy, with a tiny head and thin neck against an oversized bill and long stilt-like legs."
+        },
+        "claude-opus-5-5": {
+          "score": 89.0,
+          "passed": 20,
+          "quality": 78.0,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 8,
+            "riding": 8,
+            "coherence": 8,
+            "craft": 7
+          },
+          "failed": [],
+          "rank": 2,
+          "note": "The most complete and correct ride: a brown pelican sits on a visible saddle with webbed feet on both pedals and a wing tip on the handlebar, though the setting and finish are plainer than A."
+        },
+        "claude-sonnet-5-5": {
+          "score": 85.0,
+          "passed": 20,
+          "quality": 70.0,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 7,
+            "riding": 7,
+            "coherence": 7,
+            "craft": 7
+          },
+          "failed": [],
+          "rank": 2,
+          "note": "Strength: a convincing brown pelican seated on a saddle, with the wing tip at the handlebars and feet on the pedals. Flaw: the legs are thin and the body is a bit blobby, with a plainer background."
+        },
+        "claude-haiku-5-5": {
+          "score": 83.0,
+          "passed": 20,
+          "quality": 66.0,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 7,
+            "riding": 6,
+            "coherence": 6,
+            "craft": 7
+          },
+          "failed": [],
+          "rank": 3,
+          "note": "Strength: the bill, red-orange pouch and white neck read unmistakably as a pelican on a complete, connected bicycle; flaw: the dark brown wing shape is blobby and the body hangs a little loosely over the frame."
+        }
+      },
+      "place": 2
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "high",
+      "problems": [],
+      "score": 77.5,
+      "passed": 19.0,
+      "quality": 60.0,
+      "dims": {
+        "pelican": 6.0,
+        "bicycle": 6.0,
+        "riding": 6.0,
+        "coherence": 6.0,
+        "craft": 6.0
+      },
+      "judge_rank": 3.0,
+      "all_score": 70.5,
+      "all_sd": 4.8,
+      "all_rank": 3.5,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-mythos-5-2": {
+          "score": 77.5,
+          "passed": 19,
+          "quality": 60.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 6,
+            "riding": 6,
+            "coherence": 6,
+            "craft": 6
+          },
+          "failed": [
+            "b6"
+          ],
+          "rank": 3,
+          "note": "Biggest strength is the dynamic forward-leaning riding pose with a clear handlebar grip and soft, pleasant shading; biggest flaw is the weak limb anatomy (a separate tube arm besides the wing, noodle legs ending in a bare hook for a foot) and no visible saddle."
+        },
+        "claude-opus-5-5": {
+          "score": 68.5,
+          "passed": 17,
+          "quality": 52.0,
+          "dims": {
+            "pelican": 5,
+            "bicycle": 6,
+            "riding": 4,
+            "coherence": 5,
+            "craft": 6
+          },
+          "failed": [
+            "b6",
+            "r1",
+            "r2"
+          ],
+          "rank": 4,
+          "note": "Clear bill and pouch, with a wing-arm holding well-drawn handlebars, but there is no saddle, the feet float just off the pedals, and the stick legs and human-like arm weaken the anatomy."
+        },
+        "claude-sonnet-5-5": {
+          "score": 69.5,
+          "passed": 17,
+          "quality": 54.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 6,
+            "riding": 4,
+            "coherence": 5,
+            "craft": 6
+          },
+          "failed": [
+            "b6",
+            "r1",
+            "s2"
+          ],
+          "rank": 3,
+          "note": "Strength: a graceful pelican with a good pouch and a nice wing and arm reaching the handlebars. Flaw: the body hovers above the frame with no saddle and the oversized wing and tail stick out behind the rear wheel."
+        },
+        "claude-haiku-5-5": {
+          "score": 66.5,
+          "passed": 17,
+          "quality": 48.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 5,
+            "riding": 4,
+            "coherence": 4,
+            "craft": 5
+          },
+          "failed": [
+            "b6",
+            "r1",
+            "s2"
+          ],
+          "rank": 4,
+          "note": "Strength: the long orange bill with pouch and the reaching arm to the handlebars are clear; flaw: there is no visible saddle and the body floats above the top tube instead of sitting on a seat."
+        }
+      },
+      "place": 3
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "high",
+      "problems": [],
+      "score": 69.0,
+      "passed": 18.0,
+      "quality": 48.0,
+      "dims": {
+        "pelican": 5.0,
+        "bicycle": 5.0,
+        "riding": 5.0,
+        "coherence": 4.0,
+        "craft": 5.0
+      },
+      "judge_rank": 4.0,
+      "all_score": 72.0,
+      "all_sd": 7.6,
+      "all_rank": 3.25,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-mythos-5-2": {
+          "score": 69.0,
+          "passed": 18,
+          "quality": 48.0,
+          "dims": {
+            "pelican": 5,
+            "bicycle": 5,
+            "riding": 5,
+            "coherence": 4,
+            "craft": 5
+          },
+          "failed": [
+            "b6",
+            "s2"
+          ],
+          "rank": 4,
+          "note": "Biggest strength is a clean, readable frame with the feet placed on both pedals; biggest flaw is the grey pipe-like arm sprouting from a white knob at the neck base that overlaps the wing and overshoots the stub handlebar, alongside a missing saddle and chain."
+        },
+        "claude-opus-5-5": {
+          "score": 70.5,
+          "passed": 17,
+          "quality": 56.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 5,
+            "riding": 6,
+            "coherence": 6,
+            "craft": 5
+          },
+          "failed": [
+            "b5",
+            "b6",
+            "r1"
+          ],
+          "rank": 3,
+          "note": "The feet rest on the pedals and the pouch is clear, but there is no saddle, the handlebars are only a tiny stub, and the arm-like wing reaches past the bars."
+        },
+        "claude-sonnet-5-5": {
+          "score": 65.5,
+          "passed": 17,
+          "quality": 46.0,
+          "dims": {
+            "pelican": 5,
+            "bicycle": 5,
+            "riding": 4,
+            "coherence": 4,
+            "craft": 5
+          },
+          "failed": [
+            "b6",
+            "r1",
+            "s2"
+          ],
+          "rank": 4,
+          "note": "Strength: clear pelican head with a big bill and pouch on a tidy red bike. Flaw: the bird floats above the frame with no visible saddle, a single stick leg and a noodle-like wing arm."
+        },
+        "claude-haiku-5-5": {
+          "score": 83.0,
+          "passed": 20,
+          "quality": 66.0,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 7,
+            "riding": 6,
+            "coherence": 7,
+            "craft": 6
+          },
+          "failed": [],
+          "rank": 2,
+          "note": "Strength: the body sits on a visible saddle with the feet near the pedals and the wing reaching toward the bars, so the riding pose is coherent; flaw: the flat background and thin neck make the drawing look plainer than a skilled illustrator would produce."
+        }
+      },
+      "place": 4
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+# per-judge shuffled copies and prompts hold machine paths; rebuilt by `bench.py round`
+rounds/*/blind/
+# self-contained human judging page (embeds every render); rebuilt by `bench.py score`
+rounds/*/gallery.html

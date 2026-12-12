@@ -1,0 +1,142 @@
+{
+  "images": [
+    {
+      "label": "A",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": false,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": false,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 5,
+        "bicycle": 5,
+        "riding": 4,
+        "coherence": 4,
+        "craft": 5
+      },
+      "note": "Strength: clear pelican head with a big bill and pouch on a tidy red bike. Flaw: the bird floats above the frame with no visible saddle, a single stick leg and a noodle-like wing arm."
+    },
+    {
+      "label": "B",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": true,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 8,
+        "bicycle": 8,
+        "riding": 7,
+        "coherence": 8,
+        "craft": 9
+      },
+      "note": "Strength: a detailed pelican with a distinct wing, pouch and eye sits on a saddle of a full bicycle with chain and basket, in a rich beach scene. Flaw: the handlebar connection is hard to read and the wing hangs more than it grips."
+    },
+    {
+      "label": "C",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": false,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": false,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 6,
+        "bicycle": 6,
+        "riding": 4,
+        "coherence": 5,
+        "craft": 6
+      },
+      "note": "Strength: a graceful pelican with a good pouch and a nice wing and arm reaching the handlebars. Flaw: the body hovers above the frame with no saddle and the oversized wing and tail stick out behind the rear wheel."
+    },
+    {
+      "label": "D",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "b4": true,
+        "b5": true,
+        "b6": true,
+        "b7": true,
+        "b8": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "p4": true,
+        "p5": true,
+        "p6": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 7,
+        "bicycle": 7,
+        "riding": 7,
+        "coherence": 7,
+        "craft": 7
+      },
+      "note": "Strength: a convincing brown pelican seated on a saddle, with the wing tip at the handlebars and feet on the pedals. Flaw: the legs are thin and the body is a bit blobby, with a plainer background."
+    }
+  ],
+  "ranking": [
+    "B",
+    "D",
+    "C",
+    "A"
+  ]
+}
