@@ -2,14 +2,14 @@
   "model": "claude-sonnet-5-5",
   "name": "Claude Sonnet 5.5",
   "tasks": {
-    "pelican-3d": {
+    "pelican-allout": {
       "date": "2026-12-12",
       "harness": "claude-code-workflow",
-      "effort": "high",
-      "note": "Claude Code Workflow agent, single pass (the harness also relays the session's latest user message to every agent, identical for all four); model and single Write call verified from the transcript",
-      "bytes": 44250,
-      "lines": 830,
-      "sha256": "682b091f607a4f1963cbb501ecddc8e1cc07d8bb4f62b1eb9811d269383ae45b",
+      "effort": "xhigh",
+      "note": "Claude Code Workflow agent, effort xhigh, allowed to run and fix its page with preview.py (the harness also relays the session's latest user message to every agent); model verified from the transcript; 79 tool calls; once wrote and then deleted a debug screenshot at /tmp/x.png, outside its folder (rule breach, no effect on the deliverable)",
+      "bytes": 157988,
+      "lines": 1896,
+      "sha256": "caa570d053b17e60856416befb6e8f64e91a249273ffc1cc35d714965c64dd7f",
       "reply_had_extra_text": false,
       "notes": []
     }

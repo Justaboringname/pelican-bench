@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="pelican-bench. The same prompt for every model. One attempt, written blind. Judged blind, on one leaderboard.">
+  <img src="assets/hero-light.svg" width="100%" alt="pelican-bench. The same prompt for every model. One attempt, the same rules. Judged blind, on one leaderboard.">
 </picture>
 
 <br>
@@ -17,10 +17,11 @@
 
 ## What this is
 
-Every time a model ships, someone on X runs "a pelican riding a bicycle": ask for an interactive
-3D scene in Three.js, get back one HTML file, and post a screen recording of whether the feet
-really stay on the pedals. This repo pins that down: the same prompt, one attempt per model, the
-same headless capture, blind scoring, one leaderboard.
+Every time a model ships, someone on X hands it one sentence, "make a 3D page of a pelican riding
+a bicycle and use everything you've got", lets it work, and posts what comes back: sometimes a
+bird on a bike, sometimes a whole game with weather, cameras and achievements. This repo pins
+that down: the same sentence, one attempt per model under the same rules, the same headless
+capture, blind scoring, one leaderboard.
 
 Results: [LEADERBOARD.md](LEADERBOARD.md)
 
@@ -28,37 +29,36 @@ Results: [LEADERBOARD.md](LEADERBOARD.md)
 
 ## The prompt
 
-Taken verbatim from [niaonao/pelecanus](https://github.com/niaonao/pelecanus), the gallery of 30+
-models that many of those posts use. It is in Chinese; in English it reads:
+One sentence, in Chinese, exactly as it circulates
+([post](https://x.com/interjc/status/2102669018897522755),
+[repo](https://github.com/yhyu13/opus55-3d-games)), minus the request to upload the result:
 
 ```text
-Create a sophisticated, interactive 3D web scene using Three.js: a pelican riding a bicycle.
-
-The pelican, bicycle, environment, animation, lighting, camera, and interactions are all
-implemented procedurally. The pelican needs to realistically ride a bicycle with coordinated leg,
-pedal, wheel, and body movements.
-
-Do not use SVG, 2D Canvas, external 3D models, or pre-rendered animations.
-
-The final output is a complete HTML file that can run directly in modern browsers.
+生成一个鹈鹕骑自行车的 3D 页面，尽可能把你所有的能力全部都用上.
 ```
 
-The exact text every model gets is [tasks/pelican-3d/PROMPT.txt](tasks/pelican-3d/PROMPT.txt).
-The model writes the file in one pass and may not run or preview it before handing it in.
+"Make a 3D page of a pelican riding a bicycle; use every ability you have, as fully as you can."
+The exact text is [tasks/pelican-allout/PROMPT.txt](tasks/pelican-allout/PROMPT.txt).
+
+What the model is allowed to do is the same for everyone and is printed by
+`python3 bench.py prompt --out PATH`: deliver one HTML file; libraries may come from a public CDN
+and everything else must be generated in code; run, preview and fix as often as it likes with the
+[preview tool](preview.py) it is handed (headless screenshots plus script errors); no web search,
+no package installs, nothing outside its own folder.
 
 ## How it works
 
 ```
-tasks/pelican-3d/PROMPT.txt        the prompt, identical for every model
-        │  one attempt, never run
+tasks/pelican-allout/PROMPT.txt     the prompt, identical for every model
+        │  one attempt; the model may run and fix its own page
         ▼
-submissions/<model>/pelican-3d.html  (+ meta.json: harness, effort, date)
+submissions/<model>/pelican-allout.html  (+ meta.json: harness, effort, date)
         │  bench.py capture        headless WebKit, 1280×800, the same inputs for every page
         ▼
-captures/pelican-3d/<model>/       six frames + frame rate, script errors, does it move
+captures/pelican-allout/<model>/    six frames + frame rate, script errors, on-screen text
         │  bench.py round          each judge gets its own shuffle: A, B, C, …
         ▼
-rounds/NNN/blind/<judge>/          the judge sees frames and the rubric, never names
+rounds/NNN/blind/<judge>/           the judge sees frames and the rubric, never names
         │  judges: one primary model, optional cross-judges, you
         ▼
 rounds/NNN/judgments/<judge>.json
@@ -67,18 +67,18 @@ rounds/NNN/judgments/<judge>.json
 LEADERBOARD.md · results.json · sheet.jpg · gallery.html
 ```
 
-Every entry gets the same six frames: four of the opening view half a second apart (T1–T4, to see
-whether legs, cranks, pedals and wheels move together), one after a mouse drag (V1, does the
-camera orbit) and one after scrolling to zoom in (V2).
+Every entry gets the same six frames: the page as it loads (T1); two frames half a second apart
+after a click and Enter (T2, T3, to see whether legs, cranks and wheels move together); one after
+W and ↑ are held and D and → tapped (K1); one after a mouse drag (V1); one after zooming in (V2).
 
 ## Scoring
 
-Each judge fills in, per entry ([rubric](tasks/pelican-3d/rubric.json), [protocol](JUDGE.md)):
+Each judge fills in, per entry ([rubric](tasks/pelican-allout/rubric.json), [protocol](JUDGE.md)):
 
 - a **checklist** of 23 yes/no items. Three are measured by the capture script (no script error,
-  not a blank canvas, animates on its own). Twenty are answered from the frames (spokes, a throat
-  pouch, both feet on their pedals in every one of T1–T4, …).
-- five **quality** scores from 0 to 10: pelican, bicycle, riding, scene, polish.
+  not a blank canvas, animates on its own). Twenty are answered from the frames: the bicycle, the
+  pelican, the riding, the world, the interaction, and whether anything is broken.
+- six **quality** scores from 0 to 10: pelican, bicycle, riding, world, ambition, polish.
 - a full **ranking** of the round, best to worst.
 
 Score (0–100) = 50% checklist + 50% quality, taken from the primary judge. The leaderboard also
@@ -87,23 +87,22 @@ with its own entry, and your ranking next to theirs.
 
 ## Add a model
 
-Any way of getting the prompt in and one HTML file out counts; the harness used is recorded next
-to the result.
-
 ```bash
-# chat or API: paste the prompt, save the reply to a file
-python3 bench.py prompt | pbcopy
-python3 bench.py add gpt-6.3-astra reply.txt --name "GPT-6.3 Astra" --harness chatgpt
+# an agent CLI: stage a folder (prompt + rules + preview tool) and hand it over
+codex exec -m MODEL "$(python3 bench.py prompt --out /tmp/pb/MODEL/pelican-allout.html)"
+python3 bench.py add MODEL /tmp/pb/MODEL/pelican-allout.html --name "…" --harness codex-cli --effort xhigh
 
-# an agent CLI: give it the prompt with an output path
-codex exec -m MODEL "$(python3 bench.py prompt --out /tmp/pb/answer.html)"
-python3 bench.py add MODEL /tmp/pb/answer.html --name "…" --harness codex-cli
+# chat or API, single reply: paste the bare prompt, save the reply
+python3 bench.py prompt | pbcopy
+python3 bench.py add MODEL reply.txt --name "…" --harness chat
 ```
 
 Claude models run through Claude Code's Workflow tool: `python3 bench.py jobs-draw OUT_DIR
-claude-opus-5-5 …` writes a ready-to-run script, one agent per model.
+claude-opus-5-5 … --effort xhigh` writes a ready-to-run script, one agent per model.
 
-`add` refuses to overwrite: the first attempt is the one that counts.
+`add` refuses to overwrite: the first attempt is the one that counts. The harness and effort are
+recorded next to every result, because a single reply and an agent that can test its page are
+not the same contest.
 
 ## Judge a round
 
@@ -123,17 +122,17 @@ same sitting as the old ones.
 
 - The prompt and the rubric are versioned files; a change means a new version and a full re-run,
   not an edit.
-- One attempt, never run before delivery. The model does not see what it wrote in motion.
-- One browser, the same moments and the same mouse input for every entry.
+- One attempt under one set of rules, with the same preview tool for everyone.
+- One browser, the same moments and the same inputs for every entry.
 - Judges get shuffled labels, a different shuffle each, and are told to score only what is on screen.
 
 ## What it does not tell you
 
 One entry per model is one sample: gaps of a few points are noise. Scores depend on the judge
-model, so compare rows within a round. Still frames say little about smoothness, which is why you
-get the live pages. Each harness (chat, API, agent CLI) adds its own system prompt; that is
-recorded, not controlled, and Claude Code's Workflow tool also shows every agent the user message
-that started the run.
+model, so compare rows within a round. Six still frames say little about how a game plays, which
+is why you get the live pages. Each harness adds its own system prompt; that is recorded, not
+controlled, and Claude Code's Workflow tool also shows every agent the user message that started
+the run.
 
 ## Requirements
 
@@ -142,5 +141,6 @@ Three.js from a CDN, so capturing needs a network connection.
 
 ## Credits
 
-The pelican on a bicycle began as Simon Willison's SVG test. The Three.js prompt is from
-[niaonao/pelecanus](https://github.com/niaonao/pelecanus).
+The pelican on a bicycle began as Simon Willison's SVG test. The one-sentence 3D prompt is the
+one shared by [@interjc](https://x.com/interjc/status/2102669018897522755) and used in
+[yhyu13/opus55-3d-games](https://github.com/yhyu13/opus55-3d-games).

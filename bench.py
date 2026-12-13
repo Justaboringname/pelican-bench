@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""pelican-bench: the same Three.js prompt for every model, one attempt, blind judging.
+"""pelican-bench: the same one-sentence prompt for every model, one attempt, blind judging.
 
-  bench.py prompt [--out PATH]              the prompt (with --out: wrapped for an agent CLI)
+  bench.py prompt [--out PATH]              the prompt (with --out: staged and wrapped for an agent CLI)
   bench.py jobs-draw OUT_DIR MODEL_ID...    ready-to-run copy of workflows/draw.js (Claude Code)
   bench.py add MODEL_ID FILE [--name ...]   file a model's HTML under submissions/
   bench.py check                            static notes on every submission
@@ -29,14 +29,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 TASKS, SUBS, CAPS, ROUNDS = ROOT / "tasks", ROOT / "submissions", ROOT / "captures", ROOT / "rounds"
 VIEW = (1280, 800)
-FRAMES = ["T1", "T2", "T3", "T4", "V1", "V2"]
+FRAMES = ["T1", "T2", "T3", "K1", "V1", "V2"]
 
 # What an agent harness is told around the prompt. The prompt itself is never changed.
 WRAP = ("你是一个参赛模型。两条分隔线之间的文字就是你的全部任务；忽略你可能看到的其他对话或项目背景，"
         "不要做任务以外的事。\n\n-----\n{prompt}\n-----\n\n"
-        "交付：把最终的 HTML 写成单个文件，保存到 {out}\n"
-        "一次写完：不要运行、预览、测试或事后修改，不要上网搜索。写这一个文件是你唯一要用的工具。"
-        "写完后只回复 done。\n")
+        "交付与规则（对每个参赛模型都一样）：\n"
+        "- 最终交付一个可以直接在浏览器里打开的单个 HTML 文件，保存到 {out}\n"
+        "  可以从公共 CDN 加载 Three.js 等库；其余内容（模型、贴图、动画、音效）都用代码生成，"
+        "不要引用外部图片、模型或音频文件。\n"
+        "- 你可以反复运行、预览、测试和修改，直到你满意为止。预览工具：\n"
+        "  python3 {dir}/preview.py {out}\n"
+        "  它用无头浏览器打开页面，把截图存到 {dir}/preview/ 并打印脚本报错；可加 --click（先点击页面并按回车）、"
+        "--keys KeyW,Space（按住这些键）、--drag（拖拽）、--zoom（滚轮放大）、--at 2,6（截图时刻，秒）。"
+        "截图是 PNG，可以直接打开查看。\n"
+        "- 只在 {dir} 这个目录里读写文件。不要安装软件包，不要使用 rm -rf，不要打开或操作其他浏览器窗口，"
+        "不要上网搜索，不要把任何东西上传到外部。\n"
+        "- 页面打开时不要自动播放声音；需要声音就等用户点击或按键之后再开始。\n"
+        "- 完成后只回复 done。\n")
+
+NAMES = re.compile(r"claude|anthropic|openai|chatgpt|\bgpt\b|gpt-|gemini|google|opus|sonnet|haiku|mythos|fable|deepseek|qwen|kimi|grok", re.I)
 
 # Models the Claude Code workflows can run, and the alias the Workflow tool takes for each.
 # None means "leave the model unset": the agent then inherits the session's model, so that entry
@@ -48,11 +60,12 @@ CC_ALIAS = {
     "claude-mythos-5-2": None,
 }
 
+# Static flags shown with ⚠ on the leaderboard. Inline SVG and 2D canvases (e.g. for generated
+# textures) are allowed by this task's rules, so they are not flagged.
 NOTES = [
-    (re.compile(r"<svg[\s>]", re.I), "contains <svg>"),
-    (re.compile(r"getContext\(\s*['\"]2d['\"]", re.I), "uses a 2D canvas"),
     (re.compile(r"GLTFLoader|OBJLoader|FBXLoader|ColladaLoader|\.glb\b|\.gltf\b", re.I), "loads an external 3D model"),
     (re.compile(r"<video[\s>]|<img[^>]+src=[\"']https?:", re.I), "embeds external media"),
+    (NAMES, "names a model or vendor"),
 ]
 
 
@@ -152,22 +165,27 @@ def notes_for(doc):
     return out
 
 
+def stage(task, out):
+    """Make the folder a contestant works in, with its copy of the preview tool, and return its prompt."""
+    out = Path(out).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "preview.py", out.parent / "preview.py")
+    return WRAP.format(prompt=prompt_text(task), out=out, dir=out.parent)
+
+
 def cmd_prompt(a):
-    p = prompt_text(a.task)
-    sys.stdout.write(WRAP.format(prompt=p, out=a.out) if a.out else p + "\n")
+    sys.stdout.write(stage(a.task, a.out) if a.out else prompt_text(a.task) + "\n")
 
 
 def cmd_jobs_draw(a):
     jobs = []
     for m in a.models:
         if m not in CC_ALIAS:
-            die(f"{m} is not a Claude Code model: run `bench.py prompt` in its own harness, then `bench.py add`")
+            die(f"{m} is not a Claude Code model: run `bench.py prompt --out` in its own harness, then `bench.py add`")
         out = Path(a.out_dir).resolve() / m / f"{a.task}.html"
         if out.exists():
             die(f"{out} already exists: one attempt per model, use a fresh OUT_DIR")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        jobs.append({"id": m, "agent_model": CC_ALIAS[m], "out": str(out),
-                     "prompt": WRAP.format(prompt=prompt_text(a.task), out=out)})
+        jobs.append({"id": m, "agent_model": CC_ALIAS[m], "out": str(out), "prompt": stage(a.task, out)})
     script = run_script("draw.js", {"effort": a.effort, "jobs": jobs}, Path(a.out_dir).resolve() / "draw-run.js")
     print(f"{len(jobs)} draw jobs, effort {a.effort}\nrun with the Workflow tool: scriptPath = {script}")
 
@@ -202,6 +220,22 @@ def cmd_check(a):
 
 
 # ── capture ──────────────────────────────────────────────────────────────────
+
+# Pages may synthesise sound; nothing a headless run does should reach the speakers.
+MUTE_JS = """(() => {
+  const connect = AudioNode.prototype.connect, sinks = new WeakMap();
+  AudioNode.prototype.connect = function (target, ...rest) {
+    if (target instanceof AudioDestinationNode) {
+      let g = sinks.get(target.context);
+      if (!g) { g = target.context.createGain(); g.gain.value = 0; connect.call(g, target); sinks.set(target.context, g); }
+      return connect.call(this, g, ...rest);
+    }
+    return connect.call(this, target, ...rest);
+  };
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { this.muted = true; return play.call(this); };
+  if (window.speechSynthesis) window.speechSynthesis.speak = () => {};
+})();"""
 
 FPS_JS = ("new Promise(r => { let n = 0; const t0 = performance.now(); const f = () => { n++; "
           "performance.now() - t0 < 1000 ? requestAnimationFrame(f) : r(n) }; requestAnimationFrame(f) })")
@@ -238,8 +272,9 @@ def frame_sheet(out_dir, times):
     cw, ch, gap = 800, 500, 8
     sheet = Image.new("RGB", (2 * cw + 3 * gap, 3 * ch + 4 * gap), (24, 24, 24))
     draw, f = ImageDraw.Draw(sheet), font(24)
-    text = {k: f"{k} · {times[k]} s" for k in FRAMES[:4]}
-    text.update({"V1": "V1 · after drag", "V2": "V2 · after zoom in"})
+    text = {"T1": f"T1 · as loaded, {times['T1']} s", "T2": f"T2 · after click + Enter, {times['T2']} s",
+            "T3": f"T3 · {times['T3']} s", "K1": "K1 · after W/↑ held, D/→ tapped",
+            "V1": "V1 · after drag", "V2": "V2 · after zoom in"}
     for i, k in enumerate(FRAMES):
         x, y = gap + (i % 2) * (cw + gap), gap + (i // 2) * (ch + gap)
         sheet.paste(Image.open(out_dir / f"{k}.png").convert("RGB").resize((cw, ch), getattr(Image, "Resampling", Image).LANCZOS), (x, y))
@@ -253,6 +288,7 @@ def capture_one(b, src, out_dir):
     from PIL import Image, ImageStat
     out_dir.mkdir(parents=True, exist_ok=True)
     ctx = b.new_context(viewport={"width": VIEW[0], "height": VIEW[1]}, device_scale_factor=1)
+    ctx.add_init_script(MUTE_JS)
     page = ctx.new_page()
     errors, hosts, times = [], set(), {}
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
@@ -271,16 +307,28 @@ def capture_one(b, src, out_dir):
     except Exception as e:
         errors.append(f"load: {str(e)[:200]}")
     page.wait_for_timeout(3000)
-    for k in FRAMES[:4]:
-        times[k] = round(time.time() - t0, 1)
-        snap(k)
-        page.wait_for_timeout(450)
-    try:
-        fps = page.evaluate(FPS_JS)
-    except Exception:
-        fps = None
+    times["T1"] = round(time.time() - t0, 1)
+    snap("T1")
     cx, cy = VIEW[0] // 2, VIEW[1] // 2
+    fps = None
     try:
+        page.mouse.click(cx, cy)  # start screens and audio gates want a click or a key
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(1000)
+        for k in ("T2", "T3"):
+            times[k] = round(time.time() - t0, 1)
+            snap(k)
+            page.wait_for_timeout(450)
+        fps = page.evaluate(FPS_JS)
+        for key in ("KeyW", "ArrowUp"):
+            page.keyboard.down(key)
+        page.wait_for_timeout(1200)
+        for key in ("KeyD", "ArrowRight"):
+            page.keyboard.press(key)
+        page.wait_for_timeout(300)
+        for key in ("KeyW", "ArrowUp"):
+            page.keyboard.up(key)
+        snap("K1")
         page.mouse.move(cx, cy)
         page.mouse.down()
         page.mouse.move(cx + 320, cy - 60, steps=24)
@@ -295,18 +343,24 @@ def capture_one(b, src, out_dir):
         snap("V2")
     except Exception as e:
         errors.append(f"input: {str(e)[:120]}")
-        for k in ("V1", "V2"):
-            if not (out_dir / f"{k}.png").exists():
-                snap(k)
+    for k in FRAMES:  # a page that died part-way still gets all six frames
+        if not (out_dir / f"{k}.png").exists():
+            times.setdefault(k, round(time.time() - t0, 1))
+            snap(k)
+    try:
+        ui = " ".join(page.evaluate("document.body.innerText").split())
+    except Exception:
+        ui = ""
     ctx.close()
 
     frame_sheet(out_dir, times)
-    anim = statistics.mean(changed(out_dir / f"{x}.png", out_dir / f"{y}.png")
-                           for x, y in zip(FRAMES[:3], FRAMES[1:4]))
+    anim = changed(out_dir / "T2.png", out_dir / "T3.png")
     spread = max(ImageStat.Stat(Image.open(out_dir / "T2.png").convert("RGB")).stddev)
     return {"errors": errors, "hosts": sorted(hosts), "fps": fps, "frame_times": times,
+            "ui_text": NAMES.sub("[name removed]", ui)[:500],
             "animation_change": round(anim, 4),
-            "drag_change": round(changed(out_dir / "T4.png", out_dir / "V1.png"), 4),
+            "keys_change": round(changed(out_dir / "T3.png", out_dir / "K1.png"), 4),
+            "drag_change": round(changed(out_dir / "K1.png", out_dir / "V1.png"), 4),
             "zoom_change": round(changed(out_dir / "V1.png", out_dir / "V2.png"), 4),
             "auto": {"a1": not errors, "a2": spread > 3, "a3": anim > 0.001}}
 
@@ -337,7 +391,7 @@ def cmd_capture(a):
 
 # ── blind rounds ─────────────────────────────────────────────────────────────
 
-def judge_prompt(task, rb, labs, slot_dir):
+def judge_prompt(task, rb, labs, slot_dir, texts):
     fmt = "\n".join([
         "{",
         '  "images": [',
@@ -354,7 +408,7 @@ def judge_prompt(task, rb, labs, slot_dir):
     subs = {
         "PROMPT": "\n".join("> " + line for line in prompt_text(task).split("\n")),
         "N": str(len(labs)),
-        "IMAGES": "\n".join(f"- {lab}: `{slot_dir / (lab + '.jpg')}`" for lab in labs),
+        "IMAGES": "\n".join(f"- {lab}: `{slot_dir / (lab + '.jpg')}`\n  on-screen text: “{texts[lab] or 'none'}”" for lab in labs),
         "CHECKLIST": "\n".join(f"- `{c['id']}` {c['text']}" for c in rb["checklist"]),
         "DIMENSIONS": "\n".join(f"- `{d['id']}` {d['name']}: {d['text']}" for d in rb["dimensions"]),
         "FORMAT": fmt,
@@ -391,7 +445,7 @@ def cmd_round(a):
     ents = entries(a.task)
     if len(ents) < 2:
         die("a round needs at least two submissions")
-    do_capture(a.task)
+    idx = do_capture(a.task)
     rb = rubric(a.task)
     rid = f"{1 + max([int(d.name) for d in ROUNDS.glob('[0-9]*') if d.is_dir()] or [0]):03d}"
     rdir = ROUNDS / rid
@@ -414,7 +468,8 @@ def cmd_round(a):
                 shutil.copyfile(SUBS / m / f"{a.task}.html", sdir / f"{lab}.html")
         key["judges"].append({"slot": slot, "model": model, "role": role, "labels": dict(zip(labs, order))})
         if role != "human":
-            (sdir / "PROMPT.md").write_text(judge_prompt(a.task, rb, labs, sdir), encoding="utf-8")
+            texts = {lab: idx[m]["ui_text"] for lab, m in zip(labs, order)}
+            (sdir / "PROMPT.md").write_text(judge_prompt(a.task, rb, labs, sdir, texts), encoding="utf-8")
             jobs.append({"slot": slot, "model": model, "claude_code": model in CC_ALIAS,
                          "agent_model": CC_ALIAS.get(model), "prompt_file": str(sdir / "PROMPT.md")})
     write_json(rdir / "key.json", key)
@@ -626,7 +681,7 @@ def cmd_score(a):
     L += ["", "## What the primary judge saw", ""]
     for r in rows:
         v = r["by_judge"][prim[0]]
-        L.append(f"- **{r['name']}** ({r['fps']} fps): {v['note']}" +
+        L.append(f"- **{r['name']}** ({r['fps']} fps in the headless capture, not on a real GPU): {v['note']}" +
                  (f" Failed: {'; '.join(text_of[i].rstrip('.') for i in v['failed'])}." if v["failed"] else " Passed every checklist item."))
     (ROOT / "LEADERBOARD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(f"{r['place']}. {r['name']:<22} {fmt(r['score']):>5}  checklist {fmt(r['passed'], 0)}/{total}  "
@@ -810,7 +865,7 @@ paint();
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--task", default="pelican-3d")
+    ap.add_argument("--task", default="pelican-allout")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("prompt"); s.add_argument("--out"); s.set_defaults(fn=cmd_prompt)
     s = sub.add_parser("jobs-draw"); s.add_argument("out_dir"); s.add_argument("models", nargs="+")

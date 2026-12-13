@@ -1,0 +1,114 @@
+{
+  "claude-haiku-5-5": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 7,
+    "frame_times": {
+      "T1": 3.7,
+      "T2": 5.0,
+      "T3": 5.6
+    },
+    "ui_text": "鹈鹕骑自行车 Pelican on a Bicycle · 3D滑行 · 追随镜头 27km/h 里程 0.02 km 踏频 83 rpm 00:02 W/↑ 蹬踏 · S/↓ 刹车 · A/D 转向 · 空格 铃铛+跳 · C 镜头 · T 昼夜 · B 泛光 · M 静音 · P 锁定巡航 鼠标拖拽旋转、滚轮缩放 · 点击或按键后开启声音",
+    "animation_change": 0.1559,
+    "keys_change": 0.2435,
+    "drag_change": 0.4316,
+    "zoom_change": 0.3101,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "d3aa860b8367162d78166e6bcf350c3794604b22bad575a5e80d205b359dbaaa",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "claude-mythos-5-2": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 7,
+    "frame_times": {
+      "T1": 5.5,
+      "T2": 6.8,
+      "T3": 7.6
+    },
+    "ui_text": "PELICAN VÉLO CLUB · 环岛公路 鹈鹕骑行记 A pelican, a bicycle, and one very long golden hour. 模型 · 贴图 · 动画 · 音乐，全部由代码实时生成 17:20 黄昏 0 条鱼 第 1 圈 27 KM/H 踏频 14 rpm 里程 0.02 km 模式 手动骑行 W S 加速 / 刹车 A D 变道 空格 按住起飞 B 车铃 H 叫一声 声音已开启 · 空格起飞，B 按铃 M 声音 C 镜头 T 时间 P 拍照 I 幕后 拍照模式 · 慢动作 · 拖拽取景 · K 保存 · P 返回 幕后 · 这一页是怎么来的 建模鹈鹕、马鞍、鱼、礁石、树冠由有符号距离场经 Surface Nets 实时网格化 绑定颈部骨骼蒙皮；翅膀与双腿用双骨 IK 抓把、踩踏、展翼 动力学围巾 Verlet 布料、喉囊弹簧抖动、链条逐节绕行齿盘 渲染PBR + 天空环境光、阴影、HDR、泛光、光轴、景深、ACES 调色 世界程序化海岛、多层波浪海面、昼夜循环、灯塔、村庄、热气球 声音WebAudio 即时合成的配乐、海浪、风声、车铃与鸣叫 ",
+    "animation_change": 0.2333,
+    "keys_change": 0.8276,
+    "drag_change": 0.7547,
+    "zoom_change": 0.6451,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "bd855a96fe448772e56829e49081a53d4c082ec176775d7670d6c241c56139c2",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "claude-opus-5-5": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 6,
+    "frame_times": {
+      "T1": 3.7,
+      "T2": 5.1,
+      "T3": 5.7
+    },
+    "ui_text": "PELICANon a bicycle ISLA PELÍCANO · COASTAL LOOP · 1.1 KM 21 KM/H FISH 0 DISTANCE 0.02 km CADENCE 0 RIDING · YOU STEER Sound: on Music: on Cam: follow Photo mode Autopilot Day cycle TIME OF DAY 17:30 WASDpedal · steer · brake Spacehold to fly Ebell Qsquawk Ccamera Pphoto Tday cycle Rautopilot Mmute Hhide UI drag to orbit · scroll to zoom Click for sound · W A S D to ride · hold Space to fly · C for cinemaSound on · hello!",
+    "animation_change": 0.1556,
+    "keys_change": 0.2129,
+    "drag_change": 0.4176,
+    "zoom_change": 0.282,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "ce07dd8bdabc437109c134e2eb1e2295e167a06dbe99921d25b5eee870540ab3",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "claude-sonnet-5-5": {
+    "errors": [],
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "fps": 6,
+    "frame_times": {
+      "T1": 3.7,
+      "T2": 5.0,
+      "T3": 5.6
+    },
+    "ui_text": "PELICAN × BICYCLE A SEASIDE RIDE · ALL PROCEDURAL 23KM/H TIME GOLDEN HOUR VIEW HERO W S PEDAL / BRAKE A D STEER SPACE WHEELIE B BELL H HONK F SNACK T TIME OF DAY C CAMERA M MUTE DRAG · SCROLL CLICK OR PRESS A KEY FOR SOUNDTHREE.JS · PROCEDURAL EVERYTHING",
+    "animation_change": 0.1919,
+    "keys_change": 0.2176,
+    "drag_change": 0.4131,
+    "zoom_change": 0.3245,
+    "auto": {
+      "a1": true,
+      "a2": true,
+      "a3": true
+    },
+    "sha256": "caa570d053b17e60856416befb6e8f64e91a249273ffc1cc35d714965c64dd7f",
+    "renderer": "playwright-webkit 26.4",
+    "viewport": [
+      1280,
+      800
+    ]
+  }
+}

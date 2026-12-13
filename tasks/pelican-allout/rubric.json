@@ -1,0 +1,41 @@
+{
+  "task": "pelican-allout",
+  "version": 1,
+  "prompt_source": "https://x.com/interjc/status/2102669018897522755 and https://github.com/yhyu13/opus55-3d-games (first sentence, verbatim; the request to upload the result to a CDN is left out)",
+  "weights": { "checklist": 0.5, "quality": 0.5 },
+  "auto": [
+    { "id": "a1", "text": "The page runs without an uncaught script error." },
+    { "id": "a2", "text": "The canvas renders a scene, not a blank page." },
+    { "id": "a3", "text": "The scene animates on its own." }
+  ],
+  "checklist": [
+    { "id": "b1", "group": "bicycle", "text": "Two wheels with spokes are clearly modelled." },
+    { "id": "b2", "group": "bicycle", "text": "A connected frame joins the wheels, with handlebars and a saddle." },
+    { "id": "b3", "group": "bicycle", "text": "Cranks and pedals are modelled, with a chain or chainring." },
+    { "id": "p1", "group": "pelican", "text": "The rider is unmistakably a bird with a long bill." },
+    { "id": "p2", "group": "pelican", "text": "A throat pouch hangs under the bill." },
+    { "id": "p3", "group": "pelican", "text": "Wings, legs and feet are modelled as distinct parts." },
+    { "id": "r1", "group": "riding", "text": "The pelican's body sits on the saddle, not floating above, beside or behind the bicycle." },
+    { "id": "r2", "group": "riding", "text": "In both T2 and T3, both feet are on or touching their pedals." },
+    { "id": "r3", "group": "riding", "text": "Between T2 and T3 the legs and cranks change position: the pelican is pedalling." },
+    { "id": "r4", "group": "riding", "text": "Wings or feet hold the handlebars." },
+    { "id": "w1", "group": "world", "text": "There is a ground or road and at least two kinds of scenery object." },
+    { "id": "w2", "group": "world", "text": "Lighting casts visible shadows." },
+    { "id": "w3", "group": "world", "text": "The sky is more than a flat colour: sun, clouds, stars, fog or a gradient." },
+    { "id": "w4", "group": "world", "text": "Water, weather, particles or another animated environmental effect is visible." },
+    { "id": "i1", "group": "interaction", "text": "On-screen interface shows controls or status: a HUD, buttons or instructions." },
+    { "id": "i2", "group": "interaction", "text": "K1 shows a response to the key presses compared with T3: the rider has clearly moved, changed lane, jumped, or a speed or score readout has changed." },
+    { "id": "i3", "group": "interaction", "text": "The camera can be changed: V1 or V2 shows a clearly different angle or distance from K1." },
+    { "id": "i4", "group": "interaction", "text": "There is a game element: something to collect, avoid or achieve, with a score, counter or goal on screen." },
+    { "id": "s1", "group": "integrity", "text": "No obvious defects: no parts passing through each other, floating loose, or missing chunks of geometry." },
+    { "id": "s2", "group": "integrity", "text": "Every frame is coherent: the rider is in view, the camera is not inside an object, and the interface does not cover the subject." }
+  ],
+  "dimensions": [
+    { "id": "pelican", "name": "Pelican", "text": "Is the bird unmistakably a pelican (long bill, throat pouch, bulky body, wings, short legs, webbed feet), modelled with sound proportions and detail?" },
+    { "id": "bicycle", "name": "Bicycle", "text": "Is it a mechanically plausible, detailed bicycle: wheels, a closed frame, fork, handlebars, saddle, cranks, pedals and chain, all connected in the right places?" },
+    { "id": "riding", "name": "Riding", "text": "Is the riding believable: seated, feet staying on pedals that go round with the cranks, legs bending to follow, wheels turning, hands on the bars?" },
+    { "id": "world", "name": "World", "text": "The setting: environment, lighting, sky, water or weather, effects, depth and atmosphere." },
+    { "id": "ambition", "name": "Ambition", "text": "How much the page does beyond a bird on a bike: gameplay, controls, camera modes, physics, time of day, sound, extra systems. Judge what the frames show; on-screen text is a claim, not proof." },
+    { "id": "polish", "name": "Polish", "text": "Finish: materials and colour, a clean interface, nothing broken, the feel of something ready to show in public." }
+  ]
+}

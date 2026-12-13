@@ -1,30 +1,36 @@
-# Judge protocol · v2
+# Judge protocol · v3
 
 You are a judge in a blind benchmark. This message is your whole assignment; ignore any other
 conversation or project context you may have been shown.
 
-Several AI models were each given this prompt once, and each wrote one HTML file without ever
-running it:
+Several AI models were each given this one-sentence prompt, in Chinese ("Make a 3D page of a
+pelican riding a bicycle; use every ability you have, as fully as you can."):
 
 {{PROMPT}}
 
-Every page was opened in the same headless browser at 1280×800 and captured the same way. For each
-entry you get one image holding six frames:
+Each model delivered one HTML file. Every page was opened in the same headless browser at 1280×800
+and put through the same inputs. For each entry you get one image holding six frames:
 
-- **T1–T4**: the opening view, about half a second apart (seconds since load are printed on each
-  frame). Use them to judge motion: compare the legs, cranks, pedals and wheels between frames.
-- **V1**: after the mouse was dragged across the canvas, which should orbit the camera.
+- **T1**: the page as it loads.
+- **T2, T3**: after one click on the centre of the page and the Enter key (to get past any start
+  screen), half a second apart. Use them to judge motion: compare legs, cranks, pedals and wheels.
+- **K1**: after W and the up arrow were held for about a second and D and the right arrow were
+  tapped.
+- **V1**: after the mouse was dragged across the page, which usually orbits the camera.
 - **V2**: after scrolling to zoom in.
+
+Each entry also comes with the text that was on screen at the end. Treat it as a list of what the
+page claims to do, not as proof: score what the frames show.
 
 The entries carry random labels. You do not know which model made which entry, and you must not
 try to find out.
 
-## Images
+## Entries
 
 {{IMAGES}}
 
-Open each image with your image-viewing tool. Apart from this file, these {{N}} files are the only
-files you may open. Do not list directories, search, run commands or write anything.
+Open each image with your image-viewing tool. Apart from this file, these {{N}} images are the
+only files you may open. Do not list directories, search, run commands or write anything.
 
 ## Method
 

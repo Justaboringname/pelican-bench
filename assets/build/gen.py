@@ -41,7 +41,7 @@ def hero(t):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
         'role="img" aria-labelledby="t">',
         '<title id="t">' + esc("pelican-bench: one prompt goes to every model; the entries A to D are "
-                               "written blind, captured the same way, judged blind and scored on one rubric.") + "</title>",
+                               "built under the same rules, captured the same way, judged blind and scored on one rubric.") + "</title>",
         f"""<style>
 .sans {{ font-family: {SANS}; }}
 .mono {{ font-family: {MONO}; }}
@@ -66,7 +66,7 @@ def hero(t):
     s.append('<text class="sans title tx" x="68" y="188">pelican-bench</text>')
     for i, line in enumerate([
         "The same prompt for every model.",
-        "One attempt, written blind.",
+        "One attempt, the same rules.",
         "Judged blind, on one leaderboard.",
     ]):
         s.append(f'<text class="sans tag mu" x="72" y="{250 + 40 * i}">{line}</text>')
@@ -77,7 +77,7 @@ def hero(t):
     main_r = main_x + main_w
     ent_x, ent_w, ent_h = 936, 84, 48
     ent_ys = [cy - 117, cy - 39, cy + 39, cy + 117]
-    caps = ["written blind", "same capture", "blind judges", "one rubric"]
+    caps = ["same rules", "same capture", "blind judges", "one rubric"]
     stem_end = main_r + 22
     ctrl = (stem_end + ent_x) / 2
 
@@ -90,7 +90,7 @@ def hero(t):
              f'fill="{t["panel"]}" stroke="{t["node"]}" stroke-width="1.5"/>')
     s.append(f'<circle cx="{main_x + 22}" cy="{cy - 18}" r="5" fill="{t["clay"]}"/>')
     s.append(f'<text class="sans node tx" x="{main_x + 36}" y="{cy - 10}">One prompt</text>')
-    s.append(f'<text class="sans sub mu" x="{main_x + 36}" y="{cy + 22}">Three.js scene</text>')
+    s.append(f'<text class="sans sub mu" x="{main_x + 36}" y="{cy + 22}">3D pelican page</text>')
     s.append(f'<text class="mono cap clay" x="{main_x + 2}" y="{cy + main_h / 2 + 38}">one attempt</text>')
 
     for yc, name, cap in zip(ent_ys, "ABCD", caps):

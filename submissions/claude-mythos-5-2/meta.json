@@ -1,15 +1,15 @@
 {
   "model": "claude-mythos-5-2",
-  "name": "Claude Mythos 5.2",
+  "name": "Claude Mythos 5.2 (cut off)",
   "tasks": {
-    "pelican-3d": {
+    "pelican-allout": {
       "date": "2026-12-12",
       "harness": "claude-code-workflow",
-      "effort": "high",
-      "note": "Claude Code Workflow agent, single pass (the harness also relays the session's latest user message to every agent, identical for all four); model and single Write call verified from the transcript",
-      "bytes": 38918,
-      "lines": 522,
-      "sha256": "b8b3c8b537b528f779211e4ba883a336c745566d06136d6e5052f00aa3f4bf60",
+      "effort": "xhigh",
+      "note": "Claude Code Workflow agent, effort xhigh, allowed to run and fix its page with preview.py (the harness also relays the session's latest user message to every agent); model verified from the transcript; RUN CUT OFF by the weekly Fable usage limit after 143 tool calls (19:56 ET); this is the file as last written, not a finished hand-back. Eligible for a --replace re-run after the Dec 16 reset.",
+      "bytes": 204389,
+      "lines": 2892,
+      "sha256": "bd855a96fe448772e56829e49081a53d4c082ec176775d7670d6c241c56139c2",
       "reply_had_extra_text": false,
       "notes": []
     }

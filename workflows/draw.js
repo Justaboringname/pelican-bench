@@ -1,7 +1,7 @@
 export const meta = {
   name: 'pelican-bench-draw',
-  description: 'Each listed model answers the prompt once and saves one HTML file, without running it',
-  phases: [{ title: 'Draw', detail: 'one agent per model, single pass, one file write' }],
+  description: 'Each listed model answers the prompt once and saves one HTML file, under the rules in its prompt',
+  phases: [{ title: 'Draw', detail: 'one agent per model, one attempt' }],
 }
 
 // `python3 bench.py jobs-draw OUT_DIR MODEL_ID...` writes a copy of this script with the jobs baked in

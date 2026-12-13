@@ -2,14 +2,14 @@
   "model": "claude-haiku-5-5",
   "name": "Claude Haiku 5.5",
   "tasks": {
-    "pelican-3d": {
+    "pelican-allout": {
       "date": "2026-12-12",
       "harness": "claude-code-workflow",
-      "effort": "high",
-      "note": "Claude Code Workflow agent, single pass (the harness also relays the session's latest user message to every agent, identical for all four); model and single Write call verified from the transcript",
-      "bytes": 24878,
-      "lines": 640,
-      "sha256": "b0f2a049a8891d93454f86e010ffbb3f6746faf6d12334a51cd2b3cf2b3e27f2",
+      "effort": "xhigh",
+      "note": "Claude Code Workflow agent, effort xhigh, allowed to run and fix its page with preview.py (the harness also relays the session's latest user message to every agent); model verified from the transcript; 59 tool calls",
+      "bytes": 54382,
+      "lines": 1344,
+      "sha256": "d3aa860b8367162d78166e6bcf350c3794604b22bad575a5e80d205b359dbaaa",
       "reply_had_extra_text": false,
       "notes": []
     }
