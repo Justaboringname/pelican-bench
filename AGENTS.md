@@ -2,14 +2,16 @@
 
 _Last updated: 2026-12-12_
 
-You have probably been asked to enter a model in this benchmark, to judge a round, or both. This
-file is the whole procedure. Read `README.md` for what the benchmark is; read this before you run
+You have probably been asked to enter yourself in this benchmark and to judge a round. This file
+is the whole procedure. Read `README.md` for what the benchmark is; read this before you run
 anything.
 
-The one idea to hold on to: **you are the operator, not the contestant and not the judge.** You can
-see everything in this repo, including the rubric, the other entries and the answer key. The
-contestant and the judge must not. So both run as fresh `codex exec` processes, started in a folder
-outside this repo, that are given only what is listed below.
+**Yes, your model is the contestant and the judge.** But you, in this session, have already seen
+the rubric, the other entries and the answer key in this repo, and the Claude entries were made
+without any of that. So you enter and judge by starting a fresh copy of your own model with
+`codex exec`, in a folder outside this repo, that is given only what is listed below. Your entry is
+whatever that fresh copy builds; your judgment is whatever that fresh copy scores. In this session
+you only set things up, check, file and report.
 
 ## Rules
 
@@ -48,9 +50,11 @@ codex exec -m $ID -c model_reasoning_effort="xhigh" -s danger-full-access \
   --skip-git-repo-check -C /tmp/pb/$ID -o /tmp/pb/$ID-reply.txt "$(cat /tmp/pb/$ID-prompt.txt)"
 ```
 
-`danger-full-access` matches the conditions the Claude entries had: the preview tool needs to start
-a browser and load Three.js from a CDN, which the default sandbox blocks. The person who owns this
-repo decides whether to allow it; without it the entry still counts, but say so in `--note`.
+Run it exactly like this, with `danger-full-access` (no sandbox). The owner of this repo has
+approved it, and it is required: the preview tool has to start a browser and load Three.js from a
+CDN, which the default sandbox blocks, and the Claude entries ran with the same access. If the
+contestant cannot start a browser or reach the CDN anyway, do not work around it; say so in
+`--note` and in your report.
 
 Check the result before filing it:
 
