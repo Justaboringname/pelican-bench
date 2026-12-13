@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.3-astra",
+  "name": "GPT-6.3 Astra",
+  "tasks": {
+    "pelican-allout": {
+      "date": "2026-12-12",
+      "harness": "codex-cli",
+      "effort": "xhigh",
+      "note": "One generation in codex exec 0.177.3, danger-full-access within an external macOS sandbox restricting writes to temporary contest/runtime folders. WebKit and CDN access worked. The agent used preview.py and fixed its own page. Earlier CLI initialization and a 0.163.0 model-catalog rejection produced no model output.",
+      "bytes": 78068,
+      "lines": 1606,
+      "sha256": "03b047ece7057b57e87df7f0975fdecad12d56c1631a8a8828635b8210ddc4de",
+      "reply_had_extra_text": false,
+      "notes": []
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "round": "002",
+  "task": "pelican-allout",
+  "rubric_version": 1,
+  "date": "2026-12-12",
+  "seed": 464418700,
+  "entries": {
+    "claude-haiku-5-5": "d3aa860b8367162d78166e6bcf350c3794604b22bad575a5e80d205b359dbaaa",
+    "claude-mythos-5-2": "bd855a96fe448772e56829e49081a53d4c082ec176775d7670d6c241c56139c2",
+    "claude-opus-5-5": "ce07dd8bdabc437109c134e2eb1e2295e167a06dbe99921d25b5eee870540ab3",
+    "claude-sonnet-5-5": "caa570d053b17e60856416befb6e8f64e91a249273ffc1cc35d714965c64dd7f",
+    "gpt-6.3-astra": "03b047ece7057b57e87df7f0975fdecad12d56c1631a8a8828635b8210ddc4de"
+  },
+  "judges": [
+    {
+      "slot": "gpt-6.3-astra",
+      "model": "gpt-6.3-astra",
+      "role": "primary",
+      "labels": {
+        "A": "gpt-6.3-astra",
+        "B": "claude-mythos-5-2",
+        "C": "claude-opus-5-5",
+        "D": "claude-haiku-5-5",
+        "E": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "slot": "human",
+      "model": "human",
+      "role": "human",
+      "labels": {
+        "A": "claude-sonnet-5-5",
+        "B": "gpt-6.3-astra",
+        "C": "claude-haiku-5-5",
+        "D": "claude-mythos-5-2",
+        "E": "claude-opus-5-5"
+      }
+    }
+  ]
+}

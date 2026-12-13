@@ -1,0 +1,287 @@
+{
+  "round": "002",
+  "task": "pelican-allout",
+  "rubric_version": 1,
+  "date": "2026-12-12",
+  "judges": [
+    {
+      "slot": "gpt-6.3-astra",
+      "model": "gpt-6.3-astra",
+      "role": "primary"
+    }
+  ],
+  "human": false,
+  "kendall_w": null,
+  "self_judging": [
+    {
+      "judge": "gpt-6.3-astra",
+      "model": "gpt-6.3-astra",
+      "self_rank": 1,
+      "self_score": 89.8,
+      "others_rank": null,
+      "others_score": null
+    }
+  ],
+  "entries": [
+    {
+      "model": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "harness": "codex-cli",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 76,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 89.8,
+      "passed": 21.0,
+      "quality": 88.3,
+      "dims": {
+        "pelican": 10.0,
+        "bicycle": 9.0,
+        "riding": 9.0,
+        "world": 9.0,
+        "ambition": 6.0,
+        "polish": 10.0
+      },
+      "judge_rank": 1.0,
+      "all_score": 89.8,
+      "all_sd": null,
+      "all_rank": 1.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "gpt-6.3-astra": {
+          "score": 89.8,
+          "passed": 21,
+          "quality": 88.3,
+          "dims": {
+            "pelican": 10,
+            "bicycle": 9,
+            "riding": 9,
+            "world": 9,
+            "ambition": 6,
+            "polish": 10
+          },
+          "failed": [
+            "i2",
+            "i4"
+          ],
+          "rank": 1,
+          "note": "The exceptionally expressive postal pelican pedals convincingly even while waving, but the keyboard test produces little clear evidence of interactive riding."
+        }
+      },
+      "place": 1
+    },
+    {
+      "model": "claude-mythos-5-2",
+      "name": "Claude Mythos 5.2 (cut off)",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 200,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 86.5,
+      "passed": 21.0,
+      "quality": 81.7,
+      "dims": {
+        "pelican": 8.0,
+        "bicycle": 8.0,
+        "riding": 7.0,
+        "world": 9.0,
+        "ambition": 9.0,
+        "polish": 8.0
+      },
+      "judge_rank": 2.0,
+      "all_score": 86.5,
+      "all_sd": null,
+      "all_rank": 2.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "gpt-6.3-astra": {
+          "score": 86.5,
+          "passed": 21,
+          "quality": 81.7,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 8,
+            "riding": 7,
+            "world": 9,
+            "ambition": 9,
+            "polish": 8
+          },
+          "failed": [
+            "r2",
+            "s2"
+          ],
+          "rank": 2,
+          "note": "The richly illuminated coastal environment and visibly collected fish make this an engaging riding game, but the control strip overlaps the bicycle in the closer views."
+        }
+      },
+      "place": 2
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 154,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 84.5,
+      "passed": 22.0,
+      "quality": 73.3,
+      "dims": {
+        "pelican": 8.0,
+        "bicycle": 8.0,
+        "riding": 8.0,
+        "world": 7.0,
+        "ambition": 6.0,
+        "polish": 7.0
+      },
+      "judge_rank": 3.0,
+      "all_score": 84.5,
+      "all_sd": null,
+      "all_rank": 3.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "gpt-6.3-astra": {
+          "score": 84.5,
+          "passed": 22,
+          "quality": 73.3,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 8,
+            "riding": 8,
+            "world": 7,
+            "ambition": 6,
+            "polish": 7
+          },
+          "failed": [
+            "i4"
+          ],
+          "rank": 3,
+          "note": "Layered feathers and a carefully shaped bill give the pelican a distinctive silhouette, but excessive colour fringing and motion streaks reduce clarity at speed."
+        }
+      },
+      "place": 3
+    },
+    {
+      "model": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 168,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 81.2,
+      "passed": 22.0,
+      "quality": 66.7,
+      "dims": {
+        "pelican": 6.0,
+        "bicycle": 8.0,
+        "riding": 7.0,
+        "world": 7.0,
+        "ambition": 7.0,
+        "polish": 5.0
+      },
+      "judge_rank": 4.0,
+      "all_score": 81.2,
+      "all_sd": null,
+      "all_rank": 4.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "gpt-6.3-astra": {
+          "score": 81.2,
+          "passed": 22,
+          "quality": 66.7,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 8,
+            "riding": 7,
+            "world": 7,
+            "ambition": 7,
+            "polish": 5
+          },
+          "failed": [
+            "s2"
+          ],
+          "rank": 4,
+          "note": "The detailed bicycle and clearly articulated pedalling make the side view convincing, but an intensely illuminated guardrail obscures most of the subject after zooming."
+        }
+      },
+      "place": 4
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 53,
+      "fps": 61,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 67.1,
+      "passed": 19.0,
+      "quality": 51.7,
+      "dims": {
+        "pelican": 5.0,
+        "bicycle": 6.0,
+        "riding": 6.0,
+        "world": 5.0,
+        "ambition": 4.0,
+        "polish": 5.0
+      },
+      "judge_rank": 5.0,
+      "all_score": 67.1,
+      "all_sd": null,
+      "all_rank": 5.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "gpt-6.3-astra": {
+          "score": 67.1,
+          "passed": 19,
+          "quality": 51.7,
+          "dims": {
+            "pelican": 5,
+            "bicycle": 6,
+            "riding": 6,
+            "world": 5,
+            "ambition": 4,
+            "polish": 5
+          },
+          "failed": [
+            "b2",
+            "r1",
+            "r2",
+            "i4"
+          ],
+          "rank": 5,
+          "note": "The changing leg positions and responsive speed display communicate cycling clearly, but the rudimentary anatomy and indistinct saddle make the rider look mechanically awkward."
+        }
+      },
+      "place": 5
+    }
+  ]
+}

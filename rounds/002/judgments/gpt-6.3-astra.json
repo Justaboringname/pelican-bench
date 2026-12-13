@@ -1,0 +1,181 @@
+{
+  "images": [
+    {
+      "label": "A",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": false,
+        "i3": true,
+        "i4": false,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 10,
+        "bicycle": 9,
+        "riding": 9,
+        "world": 9,
+        "ambition": 6,
+        "polish": 10
+      },
+      "note": "The exceptionally expressive postal pelican pedals convincingly even while waving, but the keyboard test produces little clear evidence of interactive riding."
+    },
+    {
+      "label": "B",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "r4": true,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": true,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 8,
+        "bicycle": 8,
+        "riding": 7,
+        "world": 9,
+        "ambition": 9,
+        "polish": 8
+      },
+      "note": "The richly illuminated coastal environment and visibly collected fish make this an engaging riding game, but the control strip overlaps the bicycle in the closer views."
+    },
+    {
+      "label": "C",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": true,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 6,
+        "bicycle": 8,
+        "riding": 7,
+        "world": 7,
+        "ambition": 7,
+        "polish": 5
+      },
+      "note": "The detailed bicycle and clearly articulated pedalling make the side view convincing, but an intensely illuminated guardrail obscures most of the subject after zooming."
+    },
+    {
+      "label": "D",
+      "checklist": {
+        "b1": true,
+        "b2": false,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": false,
+        "r2": false,
+        "r3": true,
+        "r4": true,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": false,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 5,
+        "bicycle": 6,
+        "riding": 6,
+        "world": 5,
+        "ambition": 4,
+        "polish": 5
+      },
+      "note": "The changing leg positions and responsive speed display communicate cycling clearly, but the rudimentary anatomy and indistinct saddle make the rider look mechanically awkward."
+    },
+    {
+      "label": "E",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": false,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 8,
+        "bicycle": 8,
+        "riding": 8,
+        "world": 7,
+        "ambition": 6,
+        "polish": 7
+      },
+      "note": "Layered feathers and a carefully shaped bill give the pelican a distinctive silhouette, but excessive colour fringing and motion streaks reduce clarity at speed."
+    }
+  ],
+  "ranking": [
+    "A",
+    "B",
+    "E",
+    "C",
+    "D"
+  ]
+}
