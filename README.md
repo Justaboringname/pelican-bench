@@ -87,6 +87,10 @@ with its own entry, and your ranking next to theirs.
 
 ## Add a model
 
+An agent asked to enter or judge a model on its own (Codex, say) should follow
+[AGENTS.md](AGENTS.md): it runs the contestant and the judge as fresh processes that never see
+the repo, the rubric or the other entries.
+
 ```bash
 # an agent CLI: stage a folder (prompt + rules + preview tool) and hand it over
 codex exec -m MODEL "$(python3 bench.py prompt --out /tmp/pb/MODEL/pelican-allout.html)"

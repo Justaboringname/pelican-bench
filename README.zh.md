@@ -70,6 +70,8 @@ LEADERBOARD.md · results.json · sheet.jpg · gallery.html
 
 ## 加一个模型
 
+让 agent 自己来参赛或评审（比如 Codex），照 [AGENTS.md](AGENTS.md) 做：参赛和评审都另起一个全新的进程，看不到这个仓库、评分表和别人的作品。
+
 ```bash
 # 命令行 agent：先布置一个目录（提示词 + 规则 + 预览工具），再交给它
 codex exec -m MODEL "$(python3 bench.py prompt --out /tmp/pb/MODEL/pelican-allout.html)"

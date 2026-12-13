@@ -35,7 +35,7 @@ without breaking comparability.
      search the web or install anything.
 4. `python3 bench.py add <model-id> <html> --name "…" --harness claude-code-workflow --effort xhigh`.
 
-Other vendors: `python3 bench.py prompt --out PATH` stages a folder and prints the wrapped prompt
+Other vendors: follow `AGENTS.md` (written for Codex). In short, `python3 bench.py prompt --out PATH` stages a folder and prints the wrapped prompt
 for an agent CLI; `python3 bench.py prompt` is the bare sentence for a single chat or API reply.
 `add` the result with `--harness` and `--effort` set.
 
