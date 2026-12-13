@@ -25,6 +25,20 @@
       }
     },
     {
+      "slot": "claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "role": "cross",
+      "labels": {
+        "A": "claude-sonnet-5-5",
+        "B": "claude-opus-5-5",
+        "C": "claude-mythos-5-2",
+        "D": "gpt-6.3-astra",
+        "E": "claude-haiku-5-5"
+      },
+      "seed": 384373058,
+      "added": "2026-12-13"
+    },
+    {
       "slot": "human",
       "model": "human",
       "role": "human",

@@ -1,0 +1,181 @@
+{
+  "images": [
+    {
+      "label": "A",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": false,
+        "p1": true,
+        "p2": false,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": false,
+        "r4": false,
+        "w1": true,
+        "w2": false,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": false,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 7,
+        "bicycle": 7,
+        "riding": 4,
+        "world": 7,
+        "ambition": 6,
+        "polish": 7
+      },
+      "note": "Its biggest strength is an attractive feathered pelican on a teal basket bike in a warm golden-hour seaside scene that reacts to the keys with speed streaks; its biggest flaw is that the riding cannot be seen, since the cranks, feet on the pedals and hands on the bars are not visible and the legs barely change between T2 and T3."
+    },
+    {
+      "label": "B",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": false,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "r4": false,
+        "w1": true,
+        "w2": false,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": true,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 6,
+        "bicycle": 7,
+        "riding": 6,
+        "world": 7,
+        "ambition": 8,
+        "polish": 5
+      },
+      "note": "Its biggest strength is a detailed bike with a chainring, pedalling legs, fine animated sea water and a rich HUD with a minimap and fish counter; its biggest flaw is that the pelican is blocky and goose-like, and in V2 the camera ends up behind a white fence rail that blocks the rider."
+    },
+    {
+      "label": "C",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": false,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "r4": false,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": true,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 7,
+        "bicycle": 7,
+        "riding": 6,
+        "world": 9,
+        "ambition": 8,
+        "polish": 8
+      },
+      "note": "Its biggest strength is a rich golden-hour island (lighthouse, palms, houses, road signs, sea, real cast shadows, particles) with working controls, a fish counter, lap and speed readouts, and camera changes; its biggest flaw is that the cranks and hands on the bars are hard to make out, and the camera pulls so far back in K1 that the rider is tiny."
+    },
+    {
+      "label": "D",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "w1": true,
+        "w2": false,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": false,
+        "i3": true,
+        "i4": false,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 9,
+        "bicycle": 8,
+        "riding": 8,
+        "world": 8,
+        "ambition": 3,
+        "polish": 9
+      },
+      "note": "Its biggest strength is a superbly crafted, Pixar-like postman pelican (clear pouch, cap, webbed feet, wingtip on the bars) pedalling a detailed bike in a beautiful seaside diorama; its biggest flaw is how little it does beyond orbiting the camera and a few icon buttons, with no readouts and no visible response to the keys."
+    },
+    {
+      "label": "E",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": false,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "r4": false,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": false,
+        "s1": false,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 4,
+        "bicycle": 6,
+        "riding": 5,
+        "world": 4,
+        "ambition": 6,
+        "polish": 4
+      },
+      "note": "Its biggest strength is a working ride, with pedalling legs, a chainring, cast shadows, speed and cadence readouts, and camera control; its biggest flaw is a crude, heron-like bird made of an ellipsoid and flat wing planes that do not grip the bars, set in a plain low-poly field."
+    }
+  ],
+  "ranking": [
+    "C",
+    "D",
+    "B",
+    "A",
+    "E"
+  ]
+}

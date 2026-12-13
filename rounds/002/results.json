@@ -8,18 +8,31 @@
       "slot": "gpt-6.3-astra",
       "model": "gpt-6.3-astra",
       "role": "primary"
+    },
+    {
+      "slot": "claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "role": "cross"
     }
   ],
   "human": false,
-  "kendall_w": null,
+  "kendall_w": 0.9,
   "self_judging": [
     {
       "judge": "gpt-6.3-astra",
       "model": "gpt-6.3-astra",
       "self_rank": 1,
       "self_score": 89.8,
-      "others_rank": null,
-      "others_score": null
+      "others_rank": 2.0,
+      "others_score": 81.0
+    },
+    {
+      "judge": "claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "self_rank": 3,
+      "self_score": 71.6,
+      "others_rank": 4.0,
+      "others_score": 81.2
     }
   ],
   "entries": [
@@ -47,9 +60,9 @@
         "polish": 10.0
       },
       "judge_rank": 1.0,
-      "all_score": 89.8,
-      "all_sd": null,
-      "all_rank": 1.0,
+      "all_score": 85.4,
+      "all_sd": 6.2,
+      "all_rank": 1.5,
       "human_rank": null,
       "human_overall": null,
       "by_judge": {
@@ -71,6 +84,26 @@
           ],
           "rank": 1,
           "note": "The exceptionally expressive postal pelican pedals convincingly even while waving, but the keyboard test produces little clear evidence of interactive riding."
+        },
+        "claude-opus-5-5": {
+          "score": 81.0,
+          "passed": 20,
+          "quality": 75.0,
+          "dims": {
+            "pelican": 9,
+            "bicycle": 8,
+            "riding": 8,
+            "world": 8,
+            "ambition": 3,
+            "polish": 9
+          },
+          "failed": [
+            "w2",
+            "i2",
+            "i4"
+          ],
+          "rank": 2,
+          "note": "Its biggest strength is a superbly crafted, Pixar-like postman pelican (clear pouch, cap, webbed feet, wingtip on the bars) pedalling a detailed bike in a beautiful seaside diorama; its biggest flaw is how little it does beyond orbiting the camera and a few icon buttons, with no readouts and no visible response to the keys."
         }
       },
       "place": 1
@@ -99,9 +132,9 @@
         "polish": 8.0
       },
       "judge_rank": 2.0,
-      "all_score": 86.5,
-      "all_sd": null,
-      "all_rank": 2.0,
+      "all_score": 83.8,
+      "all_sd": 3.9,
+      "all_rank": 1.5,
       "human_rank": null,
       "human_overall": null,
       "by_judge": {
@@ -123,6 +156,26 @@
           ],
           "rank": 2,
           "note": "The richly illuminated coastal environment and visibly collected fish make this an engaging riding game, but the control strip overlaps the bicycle in the closer views."
+        },
+        "claude-opus-5-5": {
+          "score": 81.0,
+          "passed": 20,
+          "quality": 75.0,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 7,
+            "riding": 6,
+            "world": 9,
+            "ambition": 8,
+            "polish": 8
+          },
+          "failed": [
+            "b3",
+            "r2",
+            "r4"
+          ],
+          "rank": 1,
+          "note": "Its biggest strength is a rich golden-hour island (lighthouse, palms, houses, road signs, sea, real cast shadows, particles) with working controls, a fish counter, lap and speed readouts, and camera changes; its biggest flaw is that the cranks and hands on the bars are hard to make out, and the camera pulls so far back in K1 that the rider is tiny."
         }
       },
       "place": 2
@@ -151,9 +204,9 @@
         "polish": 7.0
       },
       "judge_rank": 3.0,
-      "all_score": 84.5,
-      "all_sd": null,
-      "all_rank": 3.0,
+      "all_score": 75.5,
+      "all_sd": 12.8,
+      "all_rank": 3.5,
       "human_rank": null,
       "human_overall": null,
       "by_judge": {
@@ -174,6 +227,30 @@
           ],
           "rank": 3,
           "note": "Layered feathers and a carefully shaped bill give the pelican a distinctive silhouette, but excessive colour fringing and motion streaks reduce clarity at speed."
+        },
+        "claude-opus-5-5": {
+          "score": 66.4,
+          "passed": 16,
+          "quality": 63.3,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 7,
+            "riding": 4,
+            "world": 7,
+            "ambition": 6,
+            "polish": 7
+          },
+          "failed": [
+            "b3",
+            "p2",
+            "r2",
+            "r3",
+            "r4",
+            "w2",
+            "i4"
+          ],
+          "rank": 4,
+          "note": "Its biggest strength is an attractive feathered pelican on a teal basket bike in a warm golden-hour seaside scene that reacts to the keys with speed streaks; its biggest flaw is that the riding cannot be seen, since the cranks, feet on the pedals and hands on the bars are not visible and the legs barely change between T2 and T3."
         }
       },
       "place": 3
@@ -202,9 +279,9 @@
         "polish": 5.0
       },
       "judge_rank": 4.0,
-      "all_score": 81.2,
-      "all_sd": null,
-      "all_rank": 4.0,
+      "all_score": 76.4,
+      "all_sd": 6.8,
+      "all_rank": 3.5,
       "human_rank": null,
       "human_overall": null,
       "by_judge": {
@@ -225,6 +302,28 @@
           ],
           "rank": 4,
           "note": "The detailed bicycle and clearly articulated pedalling make the side view convincing, but an intensely illuminated guardrail obscures most of the subject after zooming."
+        },
+        "claude-opus-5-5": {
+          "score": 71.6,
+          "passed": 18,
+          "quality": 65.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 7,
+            "riding": 6,
+            "world": 7,
+            "ambition": 8,
+            "polish": 5
+          },
+          "failed": [
+            "p2",
+            "r2",
+            "r4",
+            "w2",
+            "s2"
+          ],
+          "rank": 3,
+          "note": "Its biggest strength is a detailed bike with a chainring, pedalling legs, fine animated sea water and a rich HUD with a minimap and fish counter; its biggest flaw is that the pelican is blocky and goose-like, and in V2 the camera ends up behind a white fence rail that blocks the rider."
         }
       },
       "place": 4
@@ -253,8 +352,8 @@
         "polish": 5.0
       },
       "judge_rank": 5.0,
-      "all_score": 67.1,
-      "all_sd": null,
+      "all_score": 65.2,
+      "all_sd": 2.7,
       "all_rank": 5.0,
       "human_rank": null,
       "human_overall": null,
@@ -279,6 +378,28 @@
           ],
           "rank": 5,
           "note": "The changing leg positions and responsive speed display communicate cycling clearly, but the rudimentary anatomy and indistinct saddle make the rider look mechanically awkward."
+        },
+        "claude-opus-5-5": {
+          "score": 63.3,
+          "passed": 18,
+          "quality": 48.3,
+          "dims": {
+            "pelican": 4,
+            "bicycle": 6,
+            "riding": 5,
+            "world": 4,
+            "ambition": 6,
+            "polish": 4
+          },
+          "failed": [
+            "p2",
+            "r2",
+            "r4",
+            "i4",
+            "s1"
+          ],
+          "rank": 5,
+          "note": "Its biggest strength is a working ride, with pedalling legs, a chainring, cast shadows, speed and cadence readouts, and camera control; its biggest flaw is a crude, heron-like bird made of an ellipsoid and flat wing planes that do not grip the bars, set in a plain low-poly field."
         }
       },
       "place": 5
