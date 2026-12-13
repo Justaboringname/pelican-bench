@@ -501,7 +501,14 @@ def cmd_ingest(a):
     key = read_json(rdir / "key.json")
     rb, labs = rubric(key["task"]), labels(len(key["entries"]))
     slots = {jd["slot"] for jd in key["judges"] if jd["role"] != "human"}
-    data = read_json(a.file)
+    raw = Path(a.file).read_text(encoding="utf-8")
+    try:
+        data = json.loads(raw)
+    except ValueError:  # a model's last message: JSON wrapped in prose or a code fence
+        start = raw.find("{")
+        if start < 0:
+            die(f"no JSON object in {a.file}")
+        data, _ = json.JSONDecoder().raw_decode(raw[start:])
     if isinstance(data, dict) and "result" in data:  # the Workflow tool's output file
         data = data["result"]
     if isinstance(data, dict) and "images" in data:
