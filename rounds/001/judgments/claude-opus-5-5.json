@@ -1,0 +1,146 @@
+{
+  "images": [
+    {
+      "label": "A",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "r4": true,
+        "w1": true,
+        "w2": false,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": true,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 6,
+        "bicycle": 8,
+        "riding": 7,
+        "world": 6,
+        "ambition": 8,
+        "polish": 7
+      },
+      "note": "Biggest strength: a clear, detailed teal city bike with basket, fenders and chainring, ridden convincingly with legs that change between frames and a full HUD with fish counter and minimap. Biggest flaw: the pelican's body is a lumpy, pillow-like block with plank wings, and the seaside scene is sparse with no clear cast shadows."
+    },
+    {
+      "label": "B",
+      "checklist": {
+        "b1": true,
+        "b2": false,
+        "b3": false,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": false,
+        "r4": false,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": false,
+        "s1": true,
+        "s2": true
+      },
+      "scores": {
+        "pelican": 4,
+        "bicycle": 4,
+        "riding": 4,
+        "world": 4,
+        "ambition": 5,
+        "polish": 4
+      },
+      "note": "Biggest strength: a working ride with a responsive speed/mode readout, an orbit camera and clean shadows on a low-poly park road. Biggest flaw: the small, stork-like bird and tiny red bike are crudely modelled, with the saddle and drivetrain unreadable and no visible pedalling."
+    },
+    {
+      "label": "C",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": false,
+        "r4": false,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": false,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 8,
+        "bicycle": 7,
+        "riding": 5,
+        "world": 8,
+        "ambition": 6,
+        "polish": 7
+      },
+      "note": "Biggest strength: the most convincing pelican, with feathered detail, a big pouched orange bill and a scarf, in a cinematic golden-hour coast with lighthouse, pier, palms and long shadows. Biggest flaw: the pedalling and hands on the bars can't be confirmed from the frames, there's no game element, and a glowing green fender artifact plus HUD overlap in the zoomed view hurt the finish."
+    },
+    {
+      "label": "D",
+      "checklist": {
+        "b1": true,
+        "b2": true,
+        "b3": true,
+        "p1": true,
+        "p2": true,
+        "p3": true,
+        "r1": true,
+        "r2": false,
+        "r3": false,
+        "r4": false,
+        "w1": true,
+        "w2": true,
+        "w3": true,
+        "w4": true,
+        "i1": true,
+        "i2": true,
+        "i3": true,
+        "i4": true,
+        "s1": true,
+        "s2": false
+      },
+      "scores": {
+        "pelican": 7,
+        "bicycle": 8,
+        "riding": 5,
+        "world": 8,
+        "ambition": 8,
+        "polish": 8
+      },
+      "note": "Biggest strength: the richest, most polished package, with a detailed step-through bike, a charming capped pelican, a lush island road with lighthouse, god rays and long shadows, plus a minimap, fish and lap counters and auto/manual modes. Biggest flaw: the pelican waves its wings instead of holding the bars, the pedalling isn't readable between frames, and in some views the HUD overlaps the bike."
+    }
+  ],
+  "ranking": [
+    "D",
+    "A",
+    "C",
+    "B"
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "round": "001",
+  "task": "pelican-allout",
+  "rubric_version": 1,
+  "date": "2026-12-12",
+  "judges": [
+    {
+      "slot": "claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "role": "primary"
+    }
+  ],
+  "human": false,
+  "kendall_w": null,
+  "self_judging": [
+    {
+      "judge": "claude-opus-5-5",
+      "model": "claude-opus-5-5",
+      "self_rank": 2,
+      "self_score": 82.8,
+      "others_rank": null,
+      "others_score": null
+    }
+  ],
+  "entries": [
+    {
+      "model": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 168,
+      "fps": 6,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 82.8,
+      "passed": 22.0,
+      "quality": 70.0,
+      "dims": {
+        "pelican": 6.0,
+        "bicycle": 8.0,
+        "riding": 7.0,
+        "world": 6.0,
+        "ambition": 8.0,
+        "polish": 7.0
+      },
+      "judge_rank": 2.0,
+      "all_score": 82.8,
+      "all_sd": null,
+      "all_rank": 2.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-opus-5-5": {
+          "score": 82.8,
+          "passed": 22,
+          "quality": 70.0,
+          "dims": {
+            "pelican": 6,
+            "bicycle": 8,
+            "riding": 7,
+            "world": 6,
+            "ambition": 8,
+            "polish": 7
+          },
+          "failed": [
+            "w2"
+          ],
+          "rank": 2,
+          "note": "Biggest strength: a clear, detailed teal city bike with basket, fenders and chainring, ridden convincingly with legs that change between frames and a full HUD with fish counter and minimap. Biggest flaw: the pelican's body is a lumpy, pillow-like block with plank wings, and the seaside scene is sparse with no clear cast shadows."
+        }
+      },
+      "place": 1
+    },
+    {
+      "model": "claude-mythos-5-2",
+      "name": "Claude Mythos 5.2 (cut off)",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 200,
+      "fps": 7,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 78.0,
+      "passed": 19.0,
+      "quality": 73.3,
+      "dims": {
+        "pelican": 7.0,
+        "bicycle": 8.0,
+        "riding": 5.0,
+        "world": 8.0,
+        "ambition": 8.0,
+        "polish": 8.0
+      },
+      "judge_rank": 1.0,
+      "all_score": 78.0,
+      "all_sd": null,
+      "all_rank": 1.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-opus-5-5": {
+          "score": 78.0,
+          "passed": 19,
+          "quality": 73.3,
+          "dims": {
+            "pelican": 7,
+            "bicycle": 8,
+            "riding": 5,
+            "world": 8,
+            "ambition": 8,
+            "polish": 8
+          },
+          "failed": [
+            "r2",
+            "r3",
+            "r4",
+            "s2"
+          ],
+          "rank": 1,
+          "note": "Biggest strength: the richest, most polished package, with a detailed step-through bike, a charming capped pelican, a lush island road with lighthouse, god rays and long shadows, plus a minimap, fish and lap counters and auto/manual modes. Biggest flaw: the pelican waves its wings instead of holding the bars, the pedalling isn't readable between frames, and in some views the HUD overlaps the bike."
+        }
+      },
+      "place": 2
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 154,
+      "fps": 6,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 73.3,
+      "passed": 18.0,
+      "quality": 68.3,
+      "dims": {
+        "pelican": 8.0,
+        "bicycle": 7.0,
+        "riding": 5.0,
+        "world": 8.0,
+        "ambition": 6.0,
+        "polish": 7.0
+      },
+      "judge_rank": 3.0,
+      "all_score": 73.3,
+      "all_sd": null,
+      "all_rank": 3.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-opus-5-5": {
+          "score": 73.3,
+          "passed": 18,
+          "quality": 68.3,
+          "dims": {
+            "pelican": 8,
+            "bicycle": 7,
+            "riding": 5,
+            "world": 8,
+            "ambition": 6,
+            "polish": 7
+          },
+          "failed": [
+            "r2",
+            "r3",
+            "r4",
+            "i4",
+            "s2"
+          ],
+          "rank": 3,
+          "note": "Biggest strength: the most convincing pelican, with feathered detail, a big pouched orange bill and a scarf, in a cinematic golden-hour coast with lighthouse, pier, palms and long shadows. Biggest flaw: the pedalling and hands on the bars can't be confirmed from the frames, there's no game element, and a glowing green fender artifact plus HUD overlap in the zoomed view hurt the finish."
+        }
+      },
+      "place": 3
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "harness": "claude-code-workflow",
+      "effort": "xhigh",
+      "notes": [],
+      "kb": 53,
+      "fps": 7,
+      "script_errors": [],
+      "hosts": [
+        "cdn.jsdelivr.net"
+      ],
+      "score": 57.8,
+      "passed": 17.0,
+      "quality": 41.7,
+      "dims": {
+        "pelican": 4.0,
+        "bicycle": 4.0,
+        "riding": 4.0,
+        "world": 4.0,
+        "ambition": 5.0,
+        "polish": 4.0
+      },
+      "judge_rank": 4.0,
+      "all_score": 57.8,
+      "all_sd": null,
+      "all_rank": 4.0,
+      "human_rank": null,
+      "human_overall": null,
+      "by_judge": {
+        "claude-opus-5-5": {
+          "score": 57.8,
+          "passed": 17,
+          "quality": 41.7,
+          "dims": {
+            "pelican": 4,
+            "bicycle": 4,
+            "riding": 4,
+            "world": 4,
+            "ambition": 5,
+            "polish": 4
+          },
+          "failed": [
+            "b2",
+            "b3",
+            "r2",
+            "r3",
+            "r4",
+            "i4"
+          ],
+          "rank": 4,
+          "note": "Biggest strength: a working ride with a responsive speed/mode readout, an orbit camera and clean shadows on a low-poly park road. Biggest flaw: the small, stork-like bird and tiny red bike are crudely modelled, with the saddle and drivetrain unreadable and no visible pedalling."
+        }
+      },
+      "place": 4
+    }
+  ]
+}
